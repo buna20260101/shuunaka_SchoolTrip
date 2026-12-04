@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+<title>40までにしたい10のこと 一枚シート</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --accent:#004887;
+    --accent-dark:#003a6e;
+    --accent-sky:#0495c4;
+    --accent-cream:#fdfce9;
+    --accent-light:#e9f2f8;
+    --bg:#f5f8fa;
+    --card:#ffffff;
+    --text:#1a1e1c;
+    --muted:#5f6d78;
+    --line:#d7e1e8;
+    --unknown-bg:#fff8e6;
+    --unknown-line:#e8d9a8;
+    --unknown-text:#7a6510;
+    --badge-bg:#004887;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --accent:#7ab8e6;
+      --accent-dark:#a8d2f0;
+      --accent-sky:#38a8d8;
+      --accent-cream:#1c2836;
+      --accent-light:#152a3d;
+      --bg:#10151b;
+      --card:#1a222c;
+      --text:#edf3f8;
+      --muted:#9db0c0;
+      --line:#2b3745;
+      --unknown-bg:#2a2516;
+      --unknown-line:#4a4020;
+      --unknown-text:#e6c86a;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.6}
+  button,[role="button"]{min-height:36px}
+  a{color:var(--accent);word-break:break-all}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 18px 40px}
+  /* header strip */
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:3px solid var(--accent-sky)}
+  .topbar-left{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--accent);text-transform:uppercase}
+  .topbar-left span{color:var(--text);letter-spacing:0;text-transform:none;font-size:13px;margin-left:8px}
+  .updated{font-size:12px;color:var(--muted);text-align:right;line-height:1.4}
+  .updated strong{color:var(--text);font-size:13px}
+  /* title block */
+  .hero{padding:28px 0 8px}
+  .hero-label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+  .hero h1{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(28px,6vw,44px);line-height:1.15;margin:0;letter-spacing:.02em}
+  .hero h1 .num{color:var(--accent)}
+  .hero-sub{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card)}
+  .pill.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+  /* board */
+  .board{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .board-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(90deg,var(--accent-light),var(--accent-cream));border-bottom:1px solid var(--line)}
+  @media (prefers-color-scheme: dark){
+    .badge.ok,.pill.primary{color:#0a1a29}
+  }
+  .board-head h2{margin:0;font-size:15px;font-weight:900;letter-spacing:.04em}
+  .board-head p{margin:0;font-size:12px;color:var(--muted)}
+  .rows{display:grid;grid-template-columns:1fr 1fr}
+  @media(max-width:640px){.rows{grid-template-columns:1fr}}
+  .row{padding:20px;border-bottom:1px solid var(--line)}
+  .row:nth-child(odd){border-right:1px solid var(--line)}
+  @media(max-width:640px){.row:nth-child(odd){border-right:none}}
+  .row.full{grid-column:1 / -1;border-right:none}
+  .row-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .row-label span:first-child{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+  .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;line-height:1}
+  .badge.ok{background:var(--accent);color:#fff}
+  .badge.unknown{background:var(--unknown-bg);color:var(--unknown-text);border:1px solid var(--unknown-line)}
+  .row-value{font-size:18px;font-weight:700;line-height:1.4}
+  .row-value.large{font-size:20px}
+  .row-value.unknown{color:var(--unknown-text);font-weight:700;display:flex;align-items:center;gap:8px}
+  .row-value.unknown::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--unknown-bg);border:1.5px dashed var(--unknown-line);display:inline-block;flex-shrink:0;background-image:radial-gradient(circle, var(--unknown-text) 1.2px, transparent 1.3px);background-position:center}
+  .row-note{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5}
+  /* list visual for the 10 */
+  .ten-visual{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .ten-visual h3{margin:0 0 4px;font-size:14px;font-weight:900}
+  .ten-visual p{margin:0;font-size:13px;color:var(--muted)}
+  .ten-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+  @media(max-width:640px){.ten-grid{grid-template-columns:repeat(5,1fr);gap:6px}}
+  .ten-cell{aspect-ratio:1;border:1.5px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--bg)}
+  .ten-cell b{font-family:"Noto Serif JP",serif;font-size:20px;line-height:1;color:var(--accent)}
+  .ten-cell span{font-size:10px;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  /* footer / update box */
+  .update-box{margin-top:20px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px 18px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+  .update-box label{font-size:11px;letter-spacing:.1em;font-weight:900;color:var(--muted);display:block}
+  .update-box strong{font-size:16px}
+  .update-box p{margin:0;font-size:13px;color:var(--muted);max-width:420px}
+  .legend{display:flex;gap:16px;margin-top:14px;flex-wrap:wrap}
+  .legend div{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+<div class="topbar-left">DRAMA BOARD <span>／ ドラマ一枚シート — 共通の型</span></div>
+<div class="updated">更新日時<br/><strong>2026年12月4日</strong></div>
+</div>
+<div class="hero">
+<div class="hero-label">タイトル</div>
+<h1>『<span class="num">40</span>までにしたい<br/>10のこと』</h1>
+<div class="hero-sub">
+<span class="pill primary"><span class="dot"></span>テレビ東京</span>
+<span class="pill"><span class="dot" style="color:var(--accent)"></span>配信あり — TVer</span>
+<span class="pill">一枚シート</span>
+</div>
+</div>
+<section aria-label="作品情報ボード" class="board">
+<div class="board-head">
+<h2>作品情報</h2>
+<p>全ドラマ共通項目 ／ 確認できたものだけを記入</p>
+</div>
+<div class="rows">
+<!-- タイトル -->
+<div class="row full">
+<div class="row-label"><span>タイトル</span><span class="badge ok">確定</span></div>
+<div class="row-value large">『40までにしたい10のこと』</div>
+</div>
+<!-- 放送局 -->
+<div class="row">
+<div class="row-label"><span>放送局</span><span class="badge ok">確定</span></div>
+<div class="row-value">テレビ東京</div>
+</div>
+<!-- 劇場版 -->
+<div class="row">
+<div class="row-label"><span>劇場版</span><span class="badge ok">確定</span></div>
+<div class="row-value">2027年1月22日（金）公開</div>
+</div>
+<!-- 配信の有無 -->
+<div class="row">
+<div class="row-label"><span>配信の有無</span><span class="badge ok">確定</span></div>
+<div class="row-value">あり <span style="font-weight:500;font-size:15px;color:var(--muted)">（TVer）</span></div>
+<p class="row-note">配信あり。視聴先は下の「配信サイトアドレス」で管理します。</p>
+</div>
+<!-- 出演者 -->
+<div class="row">
+<div class="row-label"><span>出演者</span><span class="badge ok">確定</span></div>
+<div class="row-value">風間俊介 <span style="font-weight:500;font-size:15px;color:var(--muted)">（主演・十条雀 役）</span>／庄司浩平 <span style="font-weight:500;font-size:15px;color:var(--muted)">（主演・田中慶司 役）</span></div>
+<div class="row-value" style="font-size:15px;line-height:1.9;margin-top:6px">
+          X：<a href="https://x.com/shunsukekzm">@shunsukekzm</a>（風間俊介）<br/>
+          X：<a href="https://x.com/shoji_kohei">@shoji_kohei</a>（庄司浩平）<br/>
+          Instagram：<a href="https://www.instagram.com/shoji_kohei_official">@shoji_kohei_official</a>
+</div>
+<p class="row-note">風間俊介・庄司浩平の公式SNSです（正本で確認済み）。</p>
+</div>
+<div class="row"> <div class="row-label"><span>スタッフ</span><span class="badge ok">確定</span></div> <div class="row-value">原作：マミタ／脚本：齊藤よう・池田千尋</div> </div> <div class="row"> <div class="row-label"><span>主題歌</span><span class="badge ok">確定</span></div> <div class="row-value">Chevon「菫」</div> </div>
+
+<!-- 配信サイトアドレス -->
+<div class="row">
+<div class="row-label"><span>配信サイトアドレス</span><span class="badge ok">確定</span></div>
+<div class="row-value" style="font-size:15px"><a href="https://tver.jp/series/srbqpn7dh57">https://tver.jp/series/srbqpn7dh57</a></div>
+<p class="row-note">TVerシリーズページ。特別版 全12話が12月1日 17:00〜順次配信。</p>
+</div>
+<!-- 公式サイト -->
+<div class="row">
+<div class="row-label"><span>公式サイト</span><span class="badge ok">確定</span></div>
+<div class="row-value" style="font-size:15px"><a href="https://www.tv-tokyo.co.jp/40madeni10/">https://www.tv-tokyo.co.jp/40madeni10/</a></div>
+<p class="row-note">テレビ東京 公式サイト（ドラマ24『40までにしたい10のこと』）。</p>
+</div>
+<!-- 公式SNS -->
+<div class="row">
+<div class="row-label"><span>公式SNS</span><span class="badge ok">確定</span></div>
+<div class="row-value" style="font-size:15px;line-height:1.9">
+          X：<a href="https://x.com/40_10things_tx">@40_10things_tx</a><br/>
+          Instagram：<a href="https://www.instagram.com/40_10things_tx">@40_10things_tx</a><br/>
+          TikTok：<a href="https://www.tiktok.com/@40_10things_tx">@40_10things_tx</a>
+</div>
+<p class="row-note">いずれも公式サイトの番組概要で確認した公式アカウントです。</p>
+</div>
+</div>
+</section>
+<section aria-label="タイトルの10について" class="ten-visual">
+<h3>タイトルの「10」— シートの見方</h3>
+
+<div aria-hidden="true" class="ten-grid">
+<div class="ten-cell"><b>1</b><span>ITEM</span></div>
+<div class="ten-cell"><b>2</b><span>ITEM</span></div>
+<div class="ten-cell"><b>3</b><span>ITEM</span></div>
+<div class="ten-cell"><b>4</b><span>ITEM</span></div>
+<div class="ten-cell"><b>5</b><span>ITEM</span></div>
+<div class="ten-cell"><b>6</b><span>ITEM</span></div>
+<div class="ten-cell"><b>7</b><span>ITEM</span></div>
+<div class="ten-cell"><b>8</b><span>ITEM</span></div>
+<div class="ten-cell"><b>9</b><span>ITEM</span></div>
+<div class="ten-cell"><b>10</b><span>ITEM</span></div>
+</div>
+<div class="legend">
+<div><i style="background:var(--accent)"></i>確定 — 出典で確認済み</div>
+
+</div>
+</section>
+<div class="update-box">
+<div>
+<label>更新日時 ／ LAST UPDATED</label>
+<strong>2026年12月4日（金）</strong>
+</div>
+<p>次に情報が入ったら、この日時を書き換えて同じシートを更新します。別シートは作りません。</p>
+</div>
+<p class="foot">
+    このシートの項目：タイトル ／ 放送局 ／ 出演者 ／ スタッフ ／ 主題歌 ／ 配信の有無 ／ 配信サイトアドレス ／ 公式サイト ／ 公式SNS — 全ドラマ共通の型です。<br/><br/>
+    イメージカラーの出典：公式サイト https://www.tv-tokyo.co.jp/40madeni10/ のスタイル定義（プログラムカラー #0495c4 → #fdfce9）と、公式イントロページの見出し色 #004887 を実測して使用。キービジュアル（公式サイト og:image）の青系ピクセル平均は #8F9FC7 で、同系の青であることを計算で確認済みです。
+  </p>
+</div>
+<div style="text-align:center;margin:16px 0">
+<style>.adpc{display:none}@media (min-width:768px){.adpc{display:block}.adsp{display:none}}</style>
+<div class="adsp"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/d191edd109d003eab9a49dcd12921755"></script>
+<!-- admax --></div>
+<div class="adpc"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/5d00d3256fd2d3ea2ebe9ba8c7add5da"></script>
+<!-- admax --></div>
+</div>
+<!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/192388414"></script><noscript><a href="//xa.shinobi.jp/bin/gg?192388414" target="_blank"><img src="//xa.shinobi.jp/bin/ll?192388414" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
+</body>
+</html>

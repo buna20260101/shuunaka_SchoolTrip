@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+<title>花ざかりの君たちへ 一枚シート</title>
+<style>
+  /* テーマカラー：公式サイト https://www.ntv.co.jp/Hanakimi-drama/ の
+     キービジュアル（images/top/main.jpg）とOGP画像（images/common/ogp.jpg）を実測。
+     タイトル文字のピンク実測平均 #D95D92 ／ 公式CSSのアクセント #E74291 を基調に、
+     制服の紺（実測 #2A4D8E系・クラスタ #0D2B5E）と背景の淡い水色 #D0E5F9、
+     クリーム #FFFEEE、本文色 #424C5A（公式CSS）で構成。 */
+  :root{
+    --accent:#e74291;
+    --accent-deep:#a91c57;
+    --accent-soft:#fff3f6;
+    --navy:#2a4d8e;
+    --sky-soft:#e8eff8;
+    --ink:#333e4b;
+    --ink-2:#68778f;
+    --line:#e2d9e2;
+    --bg:#fbf6f8;
+    --card:#ffffff;
+    --warn-bg:#fff7e6;
+    --warn-line:#e8c87a;
+    --warn-ink:#7a5a00;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --accent:#f06ba8;
+      --accent-deep:#f9a8c9;
+      --accent-soft:#331824;
+      --navy:#8fb0e0;
+      --sky-soft:#1d2739;
+      --ink:#f2eef2;
+      --ink-2:#b3bdc9;
+      --line:#3d3542;
+      --bg:#171219;
+      --card:#201722;
+      --warn-bg:#2b2210;
+      --warn-line:#6b5518;
+      --warn-ink:#f0d48a;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+  /* header */
+  .kicker{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--accent);
+    text-transform:uppercase;
+  }
+  .kicker::before{content:"";width:28px;height:3px;background:var(--accent);border-radius:99px;display:inline-block}
+  h1{
+    margin:10px 0 6px;font-size:30px;line-height:1.25;letter-spacing:.01em;font-weight:800;
+  }
+  h1 .sub{display:block;font-size:14px;font-weight:600;color:var(--ink-2);margin-top:6px;letter-spacing:0}
+  .lead{color:var(--ink-2);font-size:14.5px;margin:8px 0 0}
+  /* meta bar */
+  .meta{
+    margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;
+  }
+  .meta-item{font-size:13px}
+  .meta-item b{display:block;font-size:11px;letter-spacing:.06em;color:var(--ink-2);font-weight:700}
+  .meta-item span{font-weight:700;font-size:14px}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--accent-soft);color:var(--accent-deep);
+    border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;min-height:32px;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  /* board */
+  .board{
+    margin-top:16px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:18px;overflow:hidden;
+  }
+  .board-head{
+    padding:16px 18px 12px;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  }
+  .board-head h2{margin:0;font-size:16px}
+  .board-head p{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
+  .count{font-size:12px;font-weight:700;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  dl{margin:0}
+  .row{
+    display:grid;grid-template-columns:168px 1fr;gap:0;
+    border-bottom:1px solid var(--line);
+  }
+  .row:last-child{border-bottom:none}
+  dt{
+    padding:16px 18px;font-size:13px;font-weight:800;letter-spacing:.02em;
+    background:color-mix(in srgb, var(--accent-soft) 55%, transparent);
+    border-right:1px solid var(--line);
+    display:flex;flex-direction:column;gap:2px;
+  }
+  dt small{font-weight:600;color:var(--ink-2);font-size:11px;letter-spacing:.04em}
+  dd{margin:0;padding:16px 18px;font-size:15.5px;font-weight:600;word-break:break-word}
+  dd .note{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--ink-2)}
+  .unknown{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);
+    font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;
+  }
+  .title-val{font-size:18px;font-weight:800}
+  /* cast */
+  .cast-main{font-size:17px;font-weight:800}
+  /* footer notes */
+  .notes{
+    margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  }
+  .note-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;
+  }
+  .note-card h3{margin:0 0 6px;font-size:13px}
+  .note-card p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .note-card p + p{margin-top:6px}
+  .foot{margin-top:20px;font-size:12px;color:var(--ink-2);text-align:center;line-height:1.7}
+  a{color:var(--accent-deep);font-weight:700}
+  @media (max-width:600px){
+    .wrap{padding:16px 12px 32px}
+    h1{font-size:26px}
+    .row{grid-template-columns:1fr}
+    dt{border-right:none;border-bottom:1px dashed var(--line);padding:12px 16px 8px;flex-direction:row;align-items:baseline;gap:8px}
+    dd{padding:10px 16px 16px}
+    .notes{grid-template-columns:1fr}
+    .meta{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">Drama Board — 一枚シート</div>
+<h1>『花ざかりの君たちへ』
+    <span class="sub">ドラマ情報ボード ／ 全ドラマ共通フォーマット</span>
+</h1>
+<div aria-label="更新情報" class="meta">
+<div class="meta-item">
+<b>最終更新</b>
+<span id="updatedAt">2026年12月4日（金）</span>
+</div>
+<div class="meta-item">
+<b>シートの状態</b>
+<span>情報収集中</span>
+</div>
+</div>
+<section aria-label="花ざかりの君たちへ 基本情報" class="board">
+<div class="board-head">
+<div>
+<h2>基本情報</h2>
+<p>公式発表で確認できたものだけを記載しています。</p>
+</div>
+<span class="count">出演者 4名</span>
+</div>
+<dl>
+<div class="row">
+<dt>タイトル <small>TITLE</small></dt>
+<dd><span class="title-val">『花ざかりの君たちへ』</span></dd>
+</div>
+<div class="row"> <dt>放送 <small>ON AIR</small></dt> <dd>日本テレビ系／2026年12月5日（土）開始・毎週土曜 14:30〜</dd> </div> <div class="row">
+<dt>出演者 <small>CAST</small></dt>
+<dd>
+<span class="cast-main">河村花</span>（芦屋瑞稀 役）／<span class="cast-main">長谷川慎</span>（佐野泉 役）／<span class="cast-main">藤原樹</span>（中津秀一 役）／<span class="cast-main">髙橋大翔</span>（神楽坂真言 役）
+          
+</dd>
+</div>
+<div class="row">
+<dt>公式サイト <small>OFFICIAL SITE</small></dt>
+<dd><a href="https://www.ntv.co.jp/Hanakimi-drama/">https://www.ntv.co.jp/Hanakimi-drama/</a><span class="note">日本テレビ『花ざかりの君たちへ』公式サイト</span></dd>
+</div>
+<div class="row">
+<dt>公式SNS <small>OFFICIAL SNS</small></dt>
+<dd>X：@hanakimi_pjt<br/>Instagram：@hanakimi_pj<br/>TikTok：@hanakimi_pj<span class="note">公式サイトの記載で確認しました。</span></dd>
+</div>
+</dl>
+</section>
+<div class="notes">
+<div class="note-card">
+<h3>このシートの更新ルール</h3>
+<p>新しい公式情報が出たら、この一枚に追記して更新日時を書き換えます。</p>
+</div>
+<div class="note-card">
+<h3>次に確認すること</h3>
+<p>・スタッフ（原作・脚本・演出）<br/>・主題歌<br/>・配信サービスと配信ページ</p>
+</div>
+</div>
+<p class="foot">『花ざかりの君たちへ』一枚シート — 確認済みの情報だけを掲載しています。<br/>テーマカラー：公式サイトのキービジュアル（main.jpg）とOGP画像を実測し、タイトル文字のピンク（実測平均 #D95D92／公式CSS #E74291）と制服の紺をもとに配色しています。出典：https://www.ntv.co.jp/Hanakimi-drama/<br/>最終更新：<span id="updatedAt2">2026年12月4日</span></p>
+</div>
+<div style="text-align:center;margin:16px 0">
+<style>.adpc{display:none}@media (min-width:768px){.adpc{display:block}.adsp{display:none}}</style>
+<div class="adsp"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/d191edd109d003eab9a49dcd12921755"></script>
+<!-- admax --></div>
+<div class="adpc"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/5d00d3256fd2d3ea2ebe9ba8c7add5da"></script>
+<!-- admax --></div>
+</div>
+<!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/192388413"></script><noscript><a href="//xa.shinobi.jp/bin/gg?192388413" target="_blank"><img src="//xa.shinobi.jp/bin/ll?192388413" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
+</body>
+</html>

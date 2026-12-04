@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+<title>あなたを殺す旅 一枚シート</title>
+<style>
+:root{
+  --accent:#851e21;
+  --accent-deep:#671216;
+  --accent-soft:#f8ebeb;
+  --bg:#faf6f5;
+  --card:#ffffff;
+  --text:#231819;
+  --muted:#6d5b5a;
+  --line:#ead9d9;
+  --warn-bg:#fff7e6;
+  --warn-text:#7a5a12;
+  --warn-line:#f0d48a;
+  --ok-bg:#e6f4ee;
+  --ok-text:#14532d;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161011;
+    --card:#211719;
+    --text:#f2eaea;
+    --muted:#b3a09e;
+    --line:#3a2a2c;
+    --accent:#cf7a7e;
+    --accent-deep:#e59a9e;
+    --accent-soft:#2c191b;
+    --warn-bg:#2e2712;
+    --warn-text:#f5d67a;
+    --warn-line:#5a4a1a;
+    --ok-bg:#173326;
+    --ok-text:#8fe0b3;
+  }
+  .tag.primary{background:#851e21;border-color:#851e21}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 40px}
+.top{padding:28px 0 8px}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.15;margin:10px 0 8px;letter-spacing:-.02em;font-weight:800}
+.subtitle{font-size:16px;color:var(--muted);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;font-weight:600}
+.tag.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.meta-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:22px 0 18px;padding:14px 16px;background:var(--accent-soft);border-radius:14px}
+.meta-bar strong{font-size:14px}
+.meta-bar span{font-size:14px;color:var(--muted)}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+@media(max-width:560px){.status{grid-template-columns:1fr}}
+.status-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.status-card small{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em;font-weight:700;margin-bottom:6px}
+.status-card b{font-size:18px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle;margin-left:6px}
+.pill.ok{background:var(--ok-bg);color:var(--ok-text)}
+.section-title{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card.wide{grid-column:1 / -1}
+.label{font-size:12px;letter-spacing:.1em;color:var(--accent);font-weight:800;margin-bottom:8px}
+.value{font-size:17px;font-weight:700;line-height:1.5}
+.value.normal{font-weight:500;font-size:15.5px}
+.unknown{display:inline-flex;align-items:center;gap:6px;background:var(--warn-bg);color:var(--warn-text);border:1px solid var(--warn-line);padding:6px 10px;border-radius:999px;font-size:14px;font-weight:700}
+.unknown::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.7}
+.cast-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cast-list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cast-list li:last-child{border-bottom:none;padding-bottom:0}
+.cast-list li:first-child{padding-top:0}
+.role{color:var(--muted);font-size:14px;padding-top:2px}
+.actor{font-weight:800;text-align:right;white-space:nowrap}
+.actor-block{display:grid;justify-items:end;gap:2px;text-align:right}
+.actor-sns{font-size:13.5px;font-weight:600;line-height:1.45}
+.actor-sns .sns-label{color:var(--muted);font-weight:700;margin-right:4px}
+.actor-sns a{text-decoration:none;word-break:break-all}
+.actor-sns a:hover{text-decoration:underline}
+.lead-note{font-size:13px;color:var(--muted);margin-top:10px}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.link-list li{display:grid;gap:2px}
+.link-list .sns-name{font-size:13px;font-weight:700;color:var(--muted)}
+.link-list a{font-size:15.5px;font-weight:700;word-break:break-all;text-decoration:none}
+.link-list a:hover{text-decoration:underline}
+.official-url{font-size:15.5px;font-weight:700;word-break:break-all;text-decoration:none;display:inline-block}
+.official-url:hover{text-decoration:underline}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:12px}
+.note p{margin:0;font-size:15px}
+.footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<div class="kicker">ドラマ一枚シート ・ #アナコロ</div>
+<h1>あなたを殺す旅</h1>
+<p class="subtitle">タイトル／放送局／出演者／スタッフ／主題歌／配信／公式サイト／公式SNS — 全ドラマ共通の型で、確定したことだけを一枚に。</p>
+<div aria-label="基本情報" class="tags">
+<span class="tag primary">略称：アナコロ</span>
+<span class="tag">#アナコロ</span>
+<span class="tag">ダブル主演</span>
+</div>
+</header>
+<div class="meta-bar">
+<div><strong>更新日時</strong> <span id="updated">2026年12月4日（金） 時点</span></div>
+<div></div>
+</div>
+<div aria-label="現在の状態" class="status">
+<article class="status-card">
+<small>配信の有無</small>
+<b>あり <span class="pill ok">配信あり</span></b>
+<div style="margin-top:6px;color:var(--muted);font-size:14px">シーズン2 最終話・第6話は 2026年11月12日 配信</div>
+</article>
+<article class="status-card">
+<small>放送局</small>
+
+<div style="margin-top:8px;color:var(--muted);font-size:14px">独占配信</div>
+</article>
+</div>
+<h2 class="section-title">基本情報</h2>
+<section class="grid">
+<article class="card wide">
+<div class="label">タイトル</div>
+<div class="value">『あなたを殺す旅』</div>
+<p class="value normal" style="color:var(--muted);margin:6px 0 0">略称：アナコロ</p>
+</article>
+<article class="card">
+<div class="label">配信</div> <div class="value">FOD（独占配信）</div> </article>
+<article class="card">
+<div class="label">主題歌</div> <div class="value">山本大斗</div> <p class="value normal" style="color:var(--muted);margin:6px 0 0">シーズン1「徒然 - Tsurezure」／シーズン2「愛をくべましょう」</p> </article>
+<article class="card wide">
+<div class="label">出演者</div>
+<ul class="cast-list">
+<li>
+<span class="role">片岡錦司 役</span>
+<span class="actor-block">
+<span class="actor">和田雅成</span>
+<span class="actor-sns"><span class="sns-label">X</span><a href="https://x.com/masanari6">@masanari6</a></span>
+</span>
+</li>
+<li>
+<span class="role">小田島漣 役</span>
+<span class="actor-block">
+<span class="actor">髙橋大翔</span>
+<span class="actor-sns"><span class="sns-label">X</span><a href="https://x.com/_hiroto_819">@_hiroto_819</a></span>
+</span>
+</li>
+<li><span class="role">出演</span><span class="actor">松本大輝 ほか</span></li>
+</ul>
+<p class="lead-note">和田雅成・髙橋大翔はダブル主演です。並びは主演から記載しています。</p>
+</article>
+<article class="card wide">
+<div class="label">スタッフ</div>
+
+<p style="margin:10px 0 0;color:var(--muted);font-size:14px">原作：浅井西／監督：上條大輔／脚本：高橋ナツコ・成田順</p>
+</article>
+</section>
+<h2 class="section-title">公式サイト・公式SNS</h2>
+<section class="grid">
+<article class="card wide">
+<div class="label">公式サイト</div>
+<div class="value normal">フジテレビ公式</div>
+<p style="margin:6px 0 0"><a class="official-url" href="https://www.fujitv.co.jp/drama_anakoro/">https://www.fujitv.co.jp/drama_anakoro/</a></p>
+</article>
+<article class="card wide">
+<div class="label">公式SNS</div>
+<ul class="link-list">
+<li>
+<span class="sns-name">X（旧Twitter） @drama_anakoro</span>
+<a href="https://x.com/drama_anakoro">https://x.com/drama_anakoro</a>
+</li>
+<li>
+<span class="sns-name">Instagram @drama_anakoro</span>
+<a href="https://www.instagram.com/drama_anakoro">https://www.instagram.com/drama_anakoro</a>
+</li>
+</ul>
+<p class="lead-note">公式サイトに掲載されているリンクから確認しました。</p>
+</article>
+</section>
+<h2 class="section-title">配信</h2>
+<section class="grid">
+<article class="card">
+<div class="label">配信の有無</div>
+<div class="value">あり</div>
+<p style="margin:6px 0 0;color:var(--muted);font-size:14px">シーズン2最終話・第6話<br/>2026年11月12日 配信</p>
+</article>
+<article class="card">
+<div class="label">配信サイトアドレス</div>
+
+<p style="margin:10px 0 0;font-size:14px">海外配信：GagaOOLala<br/><a href="https://www.gagaoolala.com/en/videos/5815/the-journey-to-killing-you-2025" rel="noopener" target="_blank">https://www.gagaoolala.com/en/videos/5815/the-journey-to-killing-you-2025</a></p>
+</article>
+</section>
+<div class="note">
+<div class="label">このシートの使い方</div> <p style="margin:6px 0 0;color:var(--muted);font-size:14px">確定した情報だけを載せています。新しい公式発表に合わせて、この一枚を更新します。</p> </div>
+<footer class="footer">
+<span>『あなたを殺す旅』一枚シート</span>
+<span>最終更新：<time datetime="2026-12-04">2026年12月4日</time></span>
+<span style="flex-basis:100%">配色の出典：公式サイトのキービジュアルの背景色（赤系ピクセルの中央値 #851e21）を抽出して使用。出典ページ：<a href="https://www.fujitv.co.jp/drama_anakoro/">https://www.fujitv.co.jp/drama_anakoro/</a>（画像：photo/mainvisual.jpg）</span>
+</footer>
+</main>
+<div style="text-align:center;margin:16px 0">
+<style>.adpc{display:none}@media (min-width:768px){.adpc{display:block}.adsp{display:none}}</style>
+<div class="adsp"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/d191edd109d003eab9a49dcd12921755"></script>
+<!-- admax --></div>
+<div class="adpc"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/5d00d3256fd2d3ea2ebe9ba8c7add5da"></script>
+<!-- admax --></div>
+</div>
+<!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/192388410"></script><noscript><a href="//xa.shinobi.jp/bin/gg?192388410" target="_blank"><img src="//xa.shinobi.jp/bin/ll?192388410" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
+</body>
+</html>

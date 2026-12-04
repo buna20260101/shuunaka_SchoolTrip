@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+<title>青と碧 一枚シート</title>
+<style>
+      /* 配色は公式サイト https://www.drama-aotomidori.com/ のキービジュアル
+         (PC_TOP_f.jpg) から実測した値が基準:
+         空 #98F0FE / 「青」の文字色 #2B74A7 / 「碧」の文字色 #2FA49B /
+         紺 #081532・#0D1B37・#213B57 / 中間色 #67C1CE */
+      :root {
+        --bg: #e9f9fc;
+        --board: #ffffff;
+        --ink: #0d1b37;
+        --ink-soft: #46647c;
+        --line: #bfe3ec;
+        --sky: #98f0fe;
+        --sky-soft: #cef3f8;
+        --ao: #2b74a7;
+        --midori: #2fa49b;
+        --accent: #2b74a7;
+        --unknown-bg: #eef4f6;
+        --unknown-ink: #6b8291;
+        --chip-ao-bg: #e0f1f9;
+        --chip-ao-ink: #1d5a87;
+        --chip-midori-bg: #ddf4f0;
+        --chip-midori-ink: #177367;
+        --dt-bg: #eaf7fa;
+        --shadow: 0 10px 30px rgba(13, 27, 55, 0.12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #081532;
+          --board: #0d1b37;
+          --ink: #eaf9fc;
+          --ink-soft: #a8cdd9;
+          --line: #213b57;
+          --sky: #98f0fe;
+          --sky-soft: #213b57;
+          --ao: #7ec4d5;
+          --midori: #4fc4b5;
+          --accent: #7ec4d5;
+          --unknown-bg: #16283f;
+          --unknown-ink: #93aebc;
+          --chip-ao-bg: #17334d;
+          --chip-ao-ink: #9fd3e8;
+          --chip-midori-bg: #14383a;
+          --chip-midori-ink: #8fe0d2;
+          --dt-bg: #12263f;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 28px 16px 48px;
+      }
+
+      /* ---------- Title block ---------- */
+      .title-block {
+        padding: 22px 20px 20px;
+        margin-bottom: 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: linear-gradient(160deg, var(--sky) 0%, var(--sky-soft) 78%);
+        box-shadow: var(--shadow);
+      }
+      @media (prefers-color-scheme: dark) {
+        .title-block {
+          background: linear-gradient(160deg, #12365e 0%, var(--board) 80%);
+        }
+      }
+      .title-block h1 {
+        margin: 0;
+        font-size: 2.4rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        line-height: 1.25;
+      }
+      .title-block h1 .ao { color: var(--ao); }
+      .title-block h1 .midori { color: var(--midori); }
+      .title-meta {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 10px;
+        align-items: center;
+      }
+      .tag {
+        display: inline-block;
+        padding: 4px 12px;
+        border: 1px solid rgba(43, 116, 167, 0.35);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.75);
+        color: #1d5a87;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) {
+        .tag {
+          border-color: var(--line);
+          background: rgba(8, 21, 50, 0.55);
+          color: var(--ink-soft);
+        }
+      }
+      .official-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 4px 6px;
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+      }
+      .official-link:hover { text-decoration: underline; }
+
+      /* ---------- Board ---------- */
+      .board {
+        background: var(--board);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .board::before {
+        content: "";
+        display: block;
+        height: 4px;
+        background: linear-gradient(90deg, var(--ao), var(--midori));
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 168px 1fr;
+        border-top: 1px solid var(--line);
+      }
+      .row:first-child { border-top: none; }
+      .row dt {
+        padding: 16px 18px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--ink-soft);
+        background: var(--dt-bg);
+        border-right: 1px solid var(--line);
+      }
+      .row dd {
+        margin: 0;
+        padding: 16px 18px;
+        font-size: 1.02rem;
+      }
+      .row dd a {
+        color: var(--accent);
+        font-weight: 600;
+        word-break: break-all;
+      }
+      .row dd a:hover { text-decoration: underline; }
+      .sns-line { display: block; padding: 1px 0; }
+      .unknown {
+        display: inline-block;
+        padding: 1px 12px;
+        border-radius: 6px;
+        background: var(--unknown-bg);
+        color: var(--unknown-ink);
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.08em;
+      }
+      .cast-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .cast-list li { padding: 2px 0; }
+      .cast-list .role {
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+      .lead-chip {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: var(--chip-ao-bg);
+        color: var(--chip-ao-ink);
+        font-size: 0.8rem;
+        font-weight: 700;
+        vertical-align: 0.12em;
+      }
+      .lead-chip.midori {
+        background: var(--chip-midori-bg);
+        color: var(--chip-midori-ink);
+      }
+      .live-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .live-list li { padding: 2px 0; }
+      .live-list .live-date {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .live-list .live-detail {
+        display: block;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+
+      /* ---------- Color source note ---------- */
+      .source-note {
+        margin-top: 10px;
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+        text-align: right;
+      }
+      .source-note a {
+        color: var(--accent);
+        word-break: break-all;
+      }
+
+      /* ---------- Updated stamp ---------- */
+      .stamp {
+        margin-top: 18px;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .stamp dl {
+        margin: 0;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding: 10px 16px;
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        background: var(--board);
+      }
+      .stamp dt {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        letter-spacing: 0.06em;
+      }
+      .stamp dd {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      @media (max-width: 560px) {
+        main { padding: 20px 12px 40px; }
+        .title-block h1 { font-size: 2rem; }
+        .row { grid-template-columns: 1fr; }
+        .row dt {
+          padding: 12px 16px 4px;
+          border-right: none;
+          background: none;
+          font-size: 0.88rem;
+        }
+        .row dd { padding: 2px 16px 14px; }
+        .stamp { justify-content: stretch; }
+        .stamp dl { width: 100%; justify-content: space-between; }
+      }
+    </style>
+</head>
+<body>
+<main>
+<div class="title-block">
+<h1>『<span class="ao">青</span>と<span class="midori">碧</span>』</h1>
+<div class="title-meta">
+<span class="tag">#ドラマ青と碧</span>
+<a class="official-link" href="https://x.com/aotomidori_8" rel="noopener" target="_blank">公式X @aotomidori_8</a>
+</div>
+</div>
+<dl class="board">
+<div class="row">
+<dt>タイトル</dt>
+<dd>『青と碧』</dd>
+</div>
+<div class="row">
+<dt>公式サイト</dt>
+<dd><a href="https://www.drama-aotomidori.com/" rel="noopener" target="_blank">https://www.drama-aotomidori.com/</a></dd>
+</div>
+<div class="row">
+<dt>公式SNS</dt>
+<dd>
+<span class="sns-line">X：<a href="https://x.com/aotomidori_8" rel="noopener" target="_blank">@aotomidori_8</a></span>
+<span class="sns-line">Instagram：<a href="https://www.instagram.com/aotomidori_8/" rel="noopener" target="_blank">@aotomidori_8</a></span>
+</dd>
+</div>
+
+<div class="row"> <dt>放送</dt> <dd>BS朝日ほか／毎週月曜 23:24〜</dd> </div> <div class="row"> <dt>主題歌</dt> <dd>オープニング：ONE N' ONLY「CRUSH ON YOU」／エンディング：cherie「恋と愛をやめない」</dd> </div> <div class="row">
+<dt>出演者</dt>
+<dd>
+<ul class="cast-list">
+<li>草川直弥<span class="lead-chip midori">ダブル主演</span><br/><span class="role">Instagram：<a href="https://www.instagram.com/0406_k.naofficial/" rel="noopener" target="_blank">@0406_k.naofficial</a></span></li>
+<li>知念英和<span class="lead-chip">ダブル主演</span><br/><span class="role">Instagram：<a href="https://www.instagram.com/hide_c_official/" rel="noopener" target="_blank">@hide_c_official</a></span></li>
+<li>青山凌大 <span class="role">／ 吉田宇臣 役</span><br/><span class="role">Instagram：<a href="https://www.instagram.com/aoyamaryota426/" rel="noopener" target="_blank">@aoyamaryota426</a></span></li>
+</ul>
+</dd>
+</div>
+
+
+
+
+<div class="row">
+<dt>インスタライブ・スペース記録</dt>
+<dd>
+<ul class="live-list">
+<li>
+<span class="live-date">2026年12月2日</span>　第9話 同時視聴インスタライブ
+                <span class="live-detail">視聴者1,327人表示。出演者2人が画面に出演し、視聴者には草川直弥・青山凌大もいた。</span>
+</li>
+</ul>
+</dd>
+</div>
+</dl>
+<div class="stamp">
+<dl>
+<dt>更新日時</dt>
+<dd><time datetime="2026-12-04T16:18+09:00">2026年12月4日（金）</time></dd>
+</dl>
+</div>
+<p class="source-note">配色は公式サイトのキービジュアルから抽出した色を使用（空 #98F0FE／青 #2B74A7／碧 #2FA49B／紺 #0D1B37）。出典：<a href="https://www.drama-aotomidori.com/" rel="noopener" target="_blank">https://www.drama-aotomidori.com/</a></p>
+</main>
+<div style="text-align:center;margin:16px 0">
+<style>.adpc{display:none}@media (min-width:768px){.adpc{display:block}.adsp{display:none}}</style>
+<div class="adsp"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/d191edd109d003eab9a49dcd12921755"></script>
+<!-- admax --></div>
+<div class="adpc"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/5d00d3256fd2d3ea2ebe9ba8c7add5da"></script>
+<!-- admax --></div>
+</div>
+<!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/192388409"></script><noscript><a href="//xa.shinobi.jp/bin/gg?192388409" target="_blank"><img src="//xa.shinobi.jp/bin/ll?192388409" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
+</body>
+</html>
