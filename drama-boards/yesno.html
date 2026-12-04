@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+<title>イエスかノーか半分か 一枚シート</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--accent:#6ca2c5;--accent-dark:#256089;--accent-soft:#e8f1f8;--bg:#f4f8fb;--card:#ffffff;--text:#1c2733;--muted:#5f7183;--line:#d5e2ec}
+@media (prefers-color-scheme: dark){:root{--accent:#7ab8e6;--accent-dark:#a8d2f0;--accent-soft:#17334a;--bg:#0f161d;--card:#18222d;--text:#edf3f8;--muted:#9db0c0;--line:#2b3c4c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Zen Kaku Gothic New","Noto Sans JP",system-ui,sans-serif;line-height:1.65}
+a{color:var(--accent-dark);word-break:break-all}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 44px}
+.board-head{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:18px}
+.kicker{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--accent)}
+.bh-title{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(27px,5.5vw,40px);margin:8px 0 6px;line-height:1.25}
+.tagline{color:var(--muted);font-size:14.5px;margin:0}
+.bh-updated{font-size:12.5px;color:var(--muted);margin-top:8px}
+.updated-box{background:var(--accent-soft);border-radius:10px;padding:8px 14px;font-size:13px;display:inline-block;margin-top:10px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:7px 13px;border-radius:999px;font-size:13.5px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:7px 13px;border-radius:999px;font-size:13.5px;color:var(--text);text-decoration:none}
+section,.board{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+h2{font-size:17px;margin:0 0 12px;border-bottom:2px solid var(--accent-soft);padding-bottom:8px}
+.block{padding:10px 0;border-bottom:1px dashed var(--line)}
+.block:last-child{border-bottom:none}
+.actor{font-size:16.5px;font-weight:700}
+.role{font-size:13px;color:var(--accent-dark);font-weight:700}
+.badge-lead{display:inline-block;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px}
+.sns{font-size:13.5px;margin-top:3px}
+.desc{font-size:13.5px;color:var(--muted);margin-top:3px}
+.air-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.air-grid{grid-template-columns:1fr}}
+.air{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.st{font-weight:700;font-size:15px}
+.when{font-size:14px;margin-top:2px}
+.freq{font-size:13px;color:var(--muted)}
+.stream-list{display:flex;flex-direction:column;gap:10px}
+.stream{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.s-name{font-weight:700;font-size:15px}
+.s-kind{font-size:12.5px;color:var(--accent-dark);font-weight:700}
+.url{font-size:13.5px;margin-top:2px}
+.stream-status{font-size:13.5px;background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.official-groups{display:flex;flex-direction:column;gap:12px}
+.official-group{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.og-label{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.official{font-size:14.5px;margin-top:3px}
+.hash{font-weight:700;color:var(--accent-dark)}
+.unknown-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.unknown-grid{grid-template-columns:1fr}}
+.sources{font-size:12.5px;color:var(--muted);line-height:1.8}
+.dot{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--accent);margin-right:6px}
+.start{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.adsp,.adpc{text-align:center;margin:18px auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker"><span aria-hidden="true" class="dot"></span>ドラマ 一枚シート</div>
+<h1>イエスかノーか半分か</h1>
+<p class="tagline">人知れず愛を育んでいく計と潮を取り巻く、個性豊かなキャラクターたち。</p>
+<div class="meta-row">
+<span class="chip start">2027年1月 START</span>
+<a class="chip" href="https://x.com/yesno_drama" rel="noopener" target="_blank">公式X　@yesno_drama</a>
+<span class="chip hash">#イエスノー</span>
+</div>
+</header>
+<div class="board">
+<div class="board-head">
+<span class="bh-title">作品ボード</span>
+<span class="bh-updated">最終更新：<strong>2026年12月4日</strong>（公式ポスト確認時点）</span>
+</div>
+<!-- 放送局 -->
+<section aria-labelledby="h-air" class="block">
+<h2 id="h-air">放送局</h2>
+<div class="air-grid">
+<div class="air">
+<div class="st"><small>地上波</small>読売テレビ</div>
+<div class="when">初回 <strong>2027年1月18日（月）深夜1:29〜</strong><br/>※暦では1月19日（火）1:29開始</div>
+<span class="freq">毎週月曜 深夜1:29〜</span>
+</div>
+<div class="air">
+<div class="st"><small>BS</small>BS12 トゥエルビ</div>
+<div class="when">初回 <strong>2027年1月23日（土）21:30〜</strong></div>
+<span class="freq">毎週土曜 よる9:30〜</span>
+</div>
+</div>
+
+</section>
+<!-- 出演者 -->
+<section aria-labelledby="h-cast" class="block">
+<h2 id="h-cast">出演者</h2>
+<ul class="cast">
+<li>
+<span class="role">国江田計</span>
+<span class="actor">冬野心央</span>
+<span class="badge-lead">主役</span>
+<span class="sns">
+<a href="https://www.instagram.com/fuyuno_mio/" rel="noopener" target="_blank">Instagram @fuyuno_mio</a>
+</span>
+</li>
+<li>
+<span class="role">都築潮</span>
+<span class="actor">夏生大湖</span>
+<span class="badge-lead">主役</span>
+<span class="sns">
+<a href="https://www.instagram.com/omi.natsuki.official/" rel="noopener" target="_blank">Instagram @omi.natsuki.official</a>
+</span>
+</li>
+<li>
+<span class="role">皆川竜起</span>
+<span class="actor">鈴木秀脩</span>
+<span class="sns">
+<a href="https://x.com/hide_szk7" rel="noopener" target="_blank">X @hide_szk7</a>
+<a href="https://www.instagram.com/hide_szk7/" rel="noopener" target="_blank">Instagram @hide_szk7</a>
+</span>
+<span class="desc">計の後輩アナウンサー</span>
+</li>
+<li>
+<span class="role">設楽宗介</span>
+<span class="actor">岩永洋昭</span>
+<span class="sns">
+<a href="https://www.instagram.com/hiroaki.iwanaga/" rel="noopener" target="_blank">Instagram @hiroaki.iwanaga</a>
+</span>
+</li>
+<li>
+<span class="role">麻生圭一</span>
+<span class="actor">眞島秀和</span>
+</li>
+</ul>
+
+</section>
+<!-- スタッフ／主題歌 -->
+<section aria-labelledby="h-staff" class="block">
+<h2 id="h-staff">スタッフ ・ 主題歌</h2>
+<div class="unknown-grid"><div><strong>原作</strong><br/>一穂ミチ</div><div><strong>監督</strong><br/>石橋夕帆・こささりょうま</div><div><strong>脚本</strong><br/>上野詩織・高橋名月・松下沙彩</div><div><strong>主題歌</strong><br/>未発表</div></div>
+</section>
+<!-- 配信 -->
+<section aria-labelledby="h-stream" class="block">
+<h2 id="h-stream">配信</h2>
+<div class="stream-status"><span class="pill">配信あり</span> TVer見逃し配信 ／ FOD独占・先行配信</div>
+<div class="stream-list">
+<div class="stream">
+<div class="s-name">TVer</div>
+<div class="s-kind">見逃し配信</div>
+<a class="url" href="https://tver.jp/series/srks5mywcr" rel="noopener" target="_blank">https://tver.jp/series/srks5mywcr</a>
+</div>
+<div class="stream">
+<div class="s-name">FOD</div>
+<div class="s-kind">独占配信 ・ 先行配信</div>
+<a class="url" href="https://fod.fujitv.co.jp/title/71h0" rel="noopener" target="_blank">https://fod.fujitv.co.jp/title/71h0</a>
+</div>
+</div>
+</section>
+<!-- 公式 -->
+<section aria-labelledby="h-official" class="block">
+<h2 id="h-official">公式リンク</h2>
+<div class="official-groups">
+<div class="official-group">
+<div class="og-label">公式サイト</div>
+<div class="official">
+<a href="https://www.ytv.co.jp/yesno/" rel="noopener" target="_blank">https://www.ytv.co.jp/yesno/</a>
+</div>
+</div>
+<div class="official-group">
+<div class="og-label">公式SNS</div>
+<div class="official">
+<a href="https://x.com/yesno_drama" rel="noopener" target="_blank">公式X　@yesno_drama</a>
+
+</div>
+</div>
+</div>
+</section>
+</div>
+<footer>
+<p class="sources">
+      出典：番組公式X @yesno_drama の解禁ポスト（2026年12月3日）<br/>
+<a href="https://x.com/yesno_drama/status/2128217644947947936" rel="noopener" target="_blank">https://x.com/yesno_drama/status/2128217644947947936</a><br/>
+<a href="https://x.com/yesno_drama/status/2128217892013392232" rel="noopener" target="_blank">https://x.com/yesno_drama/status/2128217892013392232</a><br/>
+      配色の出典：公式サイト（読売テレビ）のキービジュアルとサイトカラーから算出<br/>
+<a href="https://www.ytv.co.jp/yesno/" rel="noopener" target="_blank">https://www.ytv.co.jp/yesno/</a>
+</p>
+<div class="updated-box">
+<span>更新日時：<strong>2026年12月4日 時点の確定情報</strong></span>
+<span>新しい公式情報が出たら、この一枚に書き足していきます。</span>
+</div>
+</footer>
+</div>
+<div style="text-align:center;margin:16px 0">
+<style>.adpc{display:none}@media (min-width:768px){.adpc{display:block}.adsp{display:none}}</style>
+<div class="adsp"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/d191edd109d003eab9a49dcd12921755"></script>
+<!-- admax --></div>
+<div class="adpc"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/5d00d3256fd2d3ea2ebe9ba8c7add5da"></script>
+<!-- admax --></div>
+</div>
+<!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/192388417"></script><noscript><a href="//xa.shinobi.jp/bin/gg?192388417" target="_blank"><img src="//xa.shinobi.jp/bin/ll?192388417" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
+</body>
+</html>

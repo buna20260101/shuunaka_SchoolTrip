@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+<title>修学旅行で仲良くないグループに入りました 一枚シート</title>
+<style>
+:root{
+  /* テーマカラーは公式サイト（https://www.asahi.co.jp/schooltrip/）の画像から実測：
+     キーカラー #004ea2（公式サイトCSSの --key_color 指定値）／
+     タイトルロゴ青 #125fad（OG画像の最頻色を計測）／
+     キービジュアル帯の青 #1483b0（シーズン2メインビジュアル下部帯の平均色を計測） */
+  --bg:#edf3f8;
+  --surface:#ffffff;
+  --surface-2:#e7eff6;
+  --ink:#0d2133;
+  --ink-2:#314b61;
+  --muted:#5f7488;
+  --line:#c9dcee;
+  --accent:#004ea2;
+  --accent-dark:#003d7e;
+  --accent-bright:#125fad;
+  --accent-band:#1483b0;
+  --accent-soft:#e0eaf4;
+  --on-accent:#ffffff;
+  --amber-bg:#fff7e6;
+  --amber-ink:#7a5a00;
+  --amber-line:#e8d9a8;
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#07131d;
+    --surface:#0e2233;
+    --surface-2:#14304a;
+    --ink:#ecf4fb;
+    --ink-2:#bfd6ea;
+    --muted:#8ba7bd;
+    --line:#1e405e;
+    --accent:#57a3e0;
+    --accent-dark:#a9d1f2;
+    --accent-bright:#125fad;
+    --accent-band:#1483b0;
+    --accent-soft:#122c44;
+    --on-accent:#062a47;
+    --amber-bg:#2a2410;
+    --amber-ink:#f0d48a;
+    --amber-line:#4a3f1a;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,-apple-system,Segoe UI,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 40px}
+@media(min-width:720px){.wrap{padding:32px 24px 56px}}
+
+/* header */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:999px;background:var(--accent);flex-shrink:0}
+.label-small{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--accent);text-transform:uppercase}
+.updated{
+  font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);
+  padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.updated strong{color:var(--ink);font-weight:600}
+
+.hero{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px 20px 20px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--accent) 0%,var(--accent-bright) 55%,var(--accent-band) 100%);
+}
+@media(min-width:720px){.hero{padding:32px 32px 28px}}
+.hero-kicker{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin:0 0 8px}
+.hero-title{
+  font-size:28px;line-height:1.3;font-weight:800;letter-spacing:.01em;margin:0;
+  text-wrap:balance;
+}
+@media(min-width:720px){.hero-title{font-size:36px}}
+.hero-title .short{
+  display:inline-block;vertical-align:middle;margin-left:10px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;
+  background:var(--accent-soft);color:var(--accent-dark);
+  padding:4px 10px;border-radius:999px;transform:translateY(-4px);
+}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--surface-2);border:1px solid var(--line);
+  padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);
+  min-height:36px;
+}
+.pill b{color:var(--ink)}
+.pill a{font-weight:700}
+
+/* board grid */
+.board{margin-top:16px;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.board{grid-template-columns:1fr 1fr}}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 16px;
+}
+.card.wide{grid-column:1 / -1}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.card-label{
+  font-size:12px;letter-spacing:.1em;font-weight:800;color:var(--accent);text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;
+}
+.card-label::before{content:"";width:22px;height:2px;background:var(--accent);display:inline-block;border-radius:2px}
+.card-value{font-size:16px;line-height:1.65;color:var(--ink)}
+.card-value.large{font-size:18px;font-weight:700;line-height:1.5}
+.card-note{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+
+.leads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+@media(max-width:420px){.leads{grid-template-columns:1fr}}
+.lead{
+  background:var(--surface-2);border-radius:12px;padding:14px 14px 12px;border:1px solid var(--line);
+}
+.lead-role{font-size:11px;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.lead-name{font-size:19px;font-weight:800;line-height:1.3}
+.plus{margin-top:10px;font-size:14px;color:var(--ink-2)}
+
+.sns-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sns-chip{
+  display:inline-flex;align-items:center;gap:5px;min-height:32px;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:4px 11px;font-size:13px;font-weight:700;color:var(--accent-dark);
+}
+.sns-chip:hover{text-decoration:none;border-color:var(--accent)}
+.sns-chip .sns-kind{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--accent)}
+.sns-none{font-size:12.5px;color:var(--muted)}
+
+.cast-list{list-style:none;margin:14px 0 0;padding:0}
+.cast-list li{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+  padding:11px 0;border-top:1px solid var(--line);
+}
+.cast-name{font-size:16.5px;font-weight:800;min-width:96px}
+.cast-list .sns-row{margin-top:0}
+.cast-sub{font-size:12px;color:var(--muted);font-weight:600}
+
+.staff-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.staff-list li{
+  display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.staff-list li:last-child{border-bottom:none;padding-bottom:2px}
+.staff-role{flex:0 0 52px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent);padding-top:2px}
+.staff-names{font-size:15.5px;line-height:1.6;font-weight:600}
+.staff-names span{display:inline-block}
+
+.unknown{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--amber-bg);color:var(--amber-ink);border:1px dashed var(--amber-line);
+  padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;
+}
+.unknown-row{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.unknown-desc{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+.status-ok{
+  display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent-dark);
+  font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;
+}
+.status-ok::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--accent)}
+
+.link-row{
+  display:flex;flex-direction:column;gap:8px;margin-top:4px;
+}
+.link-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;
+}
+.link-item-left{display:flex;flex-direction:column}
+.link-item-name{font-weight:800;font-size:15px}
+.link-item-sub{font-size:13px;color:var(--muted)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;
+  border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;white-space:nowrap;flex-shrink:0;
+}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+
+.footer{
+  margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+}
+.footer p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.footer strong{color:var(--ink)}
+
+.live-list{list-style:none;margin:4px 0 0;padding:0}
+.live-list li{padding:12px 0;border-top:1px solid var(--line)}
+.live-list li:first-child{border-top:none;padding-top:2px}
+.live-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.live-date{font-size:14px;font-weight:800;color:var(--ink)}
+.live-kind{
+  font-size:11px;font-weight:800;letter-spacing:.06em;
+  background:var(--accent-soft);color:var(--accent-dark);
+  padding:3px 9px;border-radius:999px;
+}
+.live-title{font-size:16px;font-weight:800;line-height:1.5}
+.live-detail{font-size:14px;color:var(--ink-2);line-height:1.65;margin-top:4px}
+.live-status{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  background:var(--amber-bg);color:var(--amber-ink);border:1px dashed var(--amber-line);
+  padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;
+}
+
+.checklist{margin-top:16px;padding:0 2px}
+.checklist h2{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:0 0 10px;text-transform:uppercase}
+.check-grid{display:flex;flex-wrap:wrap;gap:6px}
+.check-grid span{font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--ink-2)}
+.check-grid span.ok{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-soft);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+<div class="topbar-left">
+<span aria-hidden="true" class="dot"></span>
+<span class="label-small">Drama Board — 一枚シート</span>
+</div>
+<div class="updated">更新日時：<strong>2026年12月4日</strong></div>
+</div>
+<!-- タイトル -->
+<header class="hero">
+<p class="hero-kicker">タイトル</p>
+<h1 class="hero-title">修学旅行で仲良くないグループに入りました<span class="short">略称：修仲（シーズン2放送中）</span></h1>
+<div class="hero-meta">
+<span class="pill">放送局：<b>ABCテレビ（朝日放送）</b></span>
+<span class="pill">公式サイト：<a href="https://www.asahi.co.jp/schooltrip/" rel="noopener" target="_blank">ABCテレビ番組公式ページ</a></span>
+<span class="pill">公式X：<a href="https://x.com/dramal_abc" rel="noopener" target="_blank">@dramal_abc</a></span>
+<span class="pill">配信：<b>あり</b> — TVer・ABEMA（見逃し配信）／FOD（独占見放題）</span>
+</div>
+</header>
+<main aria-label="作品情報" class="board">
+<!-- 放送局 -->
+<section class="card">
+<div class="card-head"><span class="card-label">放送局</span></div>
+<div class="card-value large">ABCテレビ</div>
+<p class="card-note">朝日放送</p>
+</section>
+<!-- 主題歌 -->
+<section class="card">
+<div class="card-head"><span class="card-label">主題歌</span></div>
+
+<p class="card-note">シーズン2主題歌：DXTEEN「相思想愛」／オープニング曲：原因は自分にある。「トレモロ」</p>
+</section>
+<!-- 出演者 -->
+<section class="card wide">
+<div class="card-head"><span class="card-label">出演者</span><span style="font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em">ダブル主演</span></div>
+<div class="leads">
+<div class="lead">
+<div class="lead-role">主演</div>
+<div class="lead-name">藤本洸大</div>
+<div class="cast-sub">日置朝陽 役</div>
+<div class="sns-row">
+<a class="sns-chip" href="https://www.instagram.com/kodai_fujimoto_official/" rel="noopener" target="_blank"><span class="sns-kind">IG</span>@kodai_fujimoto_official</a>
+</div>
+</div>
+<div class="lead">
+<div class="lead-role">主演</div>
+<div class="lead-name">簡秀吉</div>
+<div class="cast-sub">渡会紬嵩 役</div>
+<div class="sns-row">
+<a class="sns-chip" href="https://x.com/kan_hideyoshi" rel="noopener" target="_blank"><span class="sns-kind">X</span>@kan_hideyoshi</a>
+<a class="sns-chip" href="https://www.instagram.com/hideyoshi_kan_official/" rel="noopener" target="_blank"><span class="sns-kind">IG</span>@hideyoshi_kan_official</a>
+</div>
+</div>
+</div>
+<ul aria-label="メインキャスト" class="cast-list">
+<li>
+<span class="cast-name">桜木雅哉</span>
+<span class="cast-sub">守崎尚哉 役</span>
+<span class="sns-row">
+<a class="sns-chip" href="https://www.instagram.com/msy_enter319/" rel="noopener" target="_blank"><span class="sns-kind">IG</span>@msy_enter319</a>
+</span>
+</li>
+<li>
+<span class="cast-name">福田歩汰</span>
+<span class="cast-sub">仲里晴輝 役</span>
+<span class="cast-sub">DXTEEN公式</span>
+<span class="sns-row">
+<a class="sns-chip" href="https://x.com/official_DXTEEN" rel="noopener" target="_blank"><span class="sns-kind">X</span>@official_DXTEEN</a>
+<a class="sns-chip" href="https://www.instagram.com/dxteen_official/" rel="noopener" target="_blank"><span class="sns-kind">IG</span>@dxteen_official</a>
+</span>
+</li>
+<li>
+<span class="cast-name">清水海李</span>
+<span class="cast-sub">堀田颯斗 役</span>
+<span class="sns-row">
+<a class="sns-chip" href="https://x.com/kairi_shimizu" rel="noopener" target="_blank"><span class="sns-kind">X</span>@kairi_shimizu</a>
+<a class="sns-chip" href="https://www.instagram.com/kairi_shimizu7/" rel="noopener" target="_blank"><span class="sns-kind">IG</span>@kairi_shimizu7</a>
+</span>
+</li>
+<li>
+<span class="cast-name">渡口和志</span>
+<span class="sns-row">
+<a class="sns-chip" href="https://x.com/kazumammostar" rel="noopener" target="_blank"><span class="sns-kind">X</span>@kazumammostar</a>
+<a class="sns-chip" href="https://www.instagram.com/ooops_kazu/" rel="noopener" target="_blank"><span class="sns-kind">IG</span>@ooops_kazu</a>
+</span>
+</li>
+<li>
+<span class="cast-name">下村未空</span>
+<span class="sns-row">
+<a class="sns-chip" href="https://x.com/misora0131" rel="noopener" target="_blank"><span class="sns-kind">X</span>@misora0131</a>
+<a class="sns-chip" href="https://www.instagram.com/shimomura_misora_official/" rel="noopener" target="_blank"><span class="sns-kind">IG</span>@shimomura_misora_official</a>
+</span>
+</li>
+<li>
+<span class="cast-name">三浦健人</span>
+</li>
+<li>
+<span class="cast-name">新井元輝</span>
+<span class="sns-row">
+<a class="sns-chip" href="https://x.com/araimotokidayo" rel="noopener" target="_blank"><span class="sns-kind">X</span>@araimotokidayo</a>
+</span>
+</li>
+<li>
+<span class="cast-name">岩波詩織</span>
+<span class="sns-row">
+<a class="sns-chip" href="https://x.com/shiori_iwanami" rel="noopener" target="_blank"><span class="sns-kind">X</span>@shiori_iwanami</a>
+</span>
+</li>
+</ul>
+<p class="plus">ほか</p>
+<p class="card-note">藤本洸大・簡秀吉の2名がダブル主演。SNSは確認済みのアカウントのみを併記しています。福田歩汰は個人アカウントではなく、所属するDXTEENの公式アカウントです。</p>
+</section>
+<!-- スタッフ -->
+<section class="card wide">
+<div class="card-head"><span class="card-label">スタッフ</span></div>
+<ul class="staff-list"> <li> <span class="staff-role">原作</span> <span class="staff-names">隠木鶉</span> </li> <li> <span class="staff-role">脚本</span> <span class="staff-names">山下すばる</span> </li>
+<li>
+<span class="staff-role">監督</span>
+<span class="staff-names"><span>進藤丈広</span> ／ <span>長谷川卓也</span> ／ <span>藤澤浩和</span> ／ <span>安見悟朗</span></span>
+</li>
+<li>
+<span class="staff-role">編集</span>
+<span class="staff-names">sawa yu</span>
+</li>
+</ul>
+</section>
+<!-- 最終話先行上映会 -->
+<section class="card">
+<div class="card-head"><span class="card-label">最終話先行上映会</span></div>
+<div class="card-value">2026年12月16日（水）19:00</div>
+<p class="card-note">パシフィコ横浜 国立大ホール／藤本洸大・簡秀吉 登壇</p>
+</section>
+<!-- 配信の有無 -->
+<section class="card">
+<div class="card-head"><span class="card-label">配信の有無</span></div>
+<div><span class="status-ok">配信あり</span></div>
+<div class="card-value" style="margin-top:10px">TVer・ABEMA（見逃し配信）／FOD（独占見放題）</div>
+<p class="card-note">配信があることは確定しています。</p>
+</section>
+<!-- 配信サイトアドレス -->
+<section class="card">
+<div class="card-head"><span class="card-label">配信サイトアドレス</span></div>
+
+<div class="link-row" style="margin-top:14px">
+<div class="link-item">
+<div class="link-item-left">
+<span class="link-item-name">TVer</span>
+<span class="link-item-sub">https://tver.jp/series/sr1es6void</span>
+</div>
+<a class="btn" href="https://tver.jp/series/sr1es6void" rel="noopener" target="_blank">TVerを開く</a>
+</div>
+</div>
+</section>
+<!-- 公式サイト -->
+<section class="card wide">
+<div class="card-head"><span class="card-label">公式サイト</span></div>
+<div class="link-row">
+<div class="link-item">
+<div class="link-item-left">
+<span class="link-item-name">ABCテレビ 番組公式ページ</span>
+<span class="link-item-sub">https://www.asahi.co.jp/schooltrip/</span>
+</div>
+<a class="btn" href="https://www.asahi.co.jp/schooltrip/" rel="noopener" target="_blank">公式サイトを開く</a>
+</div>
+</div>
+</section>
+<!-- 公式SNS -->
+<section class="card wide">
+<div class="card-head"><span class="card-label">公式SNS</span></div>
+<div class="link-row">
+<div class="link-item">
+<div class="link-item-left">
+<span class="link-item-name">公式X</span>
+<span class="link-item-sub">@dramal_abc — https://x.com/dramal_abc</span>
+</div>
+<a class="btn" href="https://x.com/dramal_abc" rel="noopener" target="_blank">Xを開く</a>
+</div>
+<div class="link-item">
+<div class="link-item-left">
+<span class="link-item-name">公式TikTok</span>
+<span class="link-item-sub">@schooltrip_abc — https://www.tiktok.com/@schooltrip_abc</span>
+</div>
+<a class="btn" href="https://www.tiktok.com/@schooltrip_abc" rel="noopener" target="_blank">TikTokを開く</a>
+</div>
+<div class="link-item">
+<div class="link-item-left">
+<span class="link-item-name">公式Instagram</span>
+<span class="link-item-sub">@dramal_abc — https://www.instagram.com/dramal_abc/</span>
+</div>
+<a class="btn" href="https://www.instagram.com/dramal_abc/" rel="noopener" target="_blank">Instagramを開く</a>
+</div>
+</div>
+</section>
+<!-- インスタライブ・スペース記録 -->
+<section class="card wide">
+<div class="card-head"><span class="card-label">インスタライブ・スペース記録</span></div>
+<ul class="live-list">
+<li>
+<div class="live-head">
+<span class="live-date">2026年11月1日 22:00〜</span>
+<span class="live-kind">インスタライブ</span>
+</div>
+<div class="live-title">藤本洸大のインスタライブ（第3話 同時視聴）</div>
+<p class="live-detail">藤本洸大が第3話を同時視聴したインスタライブ。</p>
+</li>
+<li>
+<div class="live-head">
+<span class="live-date">2026年11月8日頃</span>
+<span class="live-kind">インスタライブ</span>
+</div>
+<div class="live-title">藤本洸大のインスタライブ（第4話 同時視聴）</div>
+<p class="live-detail">藤本洸大が第4話を同時視聴したインスタライブ。</p>
+</li>
+<li>
+<div class="live-head">
+<span class="live-date">2026年11月14日 21:06〜21:39</span>
+<span class="live-kind">インスタライブ</span>
+</div>
+<div class="live-title">下村未空の弾き語りインスタライブ</div>
+<p class="live-detail">下村未空の弾き語りインスタライブ。新井元輝がコメントで参加した。</p>
+</li>
+<li>
+<div class="live-head">
+<span class="live-date">2026年11月16日頃</span>
+<span class="live-kind">インスタライブ</span>
+</div>
+<div class="live-title">鈴川紗由のインスタライブ</div>
+<p class="live-detail">鈴川紗由のインスタライブ。</p>
+<span class="live-status">アーカイブ終了（公開は1日限りだった）</span>
+</li>
+<li>
+<div class="live-head">
+<span class="live-date">2026年11月27日 17:00頃</span>
+<span class="live-kind">インスタライブ</span>
+</div>
+<div class="live-title">藤本洸大と簡秀吉のインスタライブ</div>
+<p class="live-detail">藤本洸大と簡秀吉のインスタライブ。公式お知らせあり。</p>
+<span class="live-status">アーカイブ公開済み</span>
+</li>
+<li>
+<div class="live-head">
+<span class="live-date">2026年11月30日 22:00</span>
+<span class="live-kind">インスタライブ</span>
+</div>
+<div class="live-title">清水海李のインスタライブ</div>
+<p class="live-detail">清水海李のインスタライブ。</p>
+</li>
+</ul>
+<p class="card-note">配信期間を過ぎたものも、記録としてここに残します。</p>
+</section>
+</main>
+<div aria-label="項目の充足状況" class="checklist">
+<h2>このシートの項目</h2>
+<div class="check-grid">
+<span class="ok">タイトル ✓</span>
+<span class="ok">放送局 ✓</span>
+<span class="ok">出演者（主演・メインキャストのSNS付き） ✓</span>
+<span class="ok">スタッフ ✓</span>
+
+<span class="ok">配信の有無 ✓</span>
+
+<span class="ok">公式サイト ✓</span>
+<span class="ok">公式SNS ✓</span>
+<span class="ok">インスタライブ・スペース記録 ✓</span>
+</div>
+</div>
+<footer class="footer">
+<p><strong>更新日時：2026年12月4日</strong>新しい確定情報が入ったらこの一枚を更新します。<br/>テーマカラーは公式サイトの画像から実測：キーカラー #004EA2（公式サイトCSSの指定値）／タイトルロゴ青 #125FAD（OG画像の最頻色）／キービジュアル帯の青 #1483B0（メインビジュアル下部帯の平均色）。出典：公式サイト https://www.asahi.co.jp/schooltrip/</p>
+<a href="https://x.com/dramal_abc" rel="noopener" style="font-weight:700;font-size:14px;min-height:36px;display:inline-flex;align-items:center" target="_blank">公式X @dramal_abc →</a>
+</footer>
+</div>
+<div style="text-align:center;margin:16px 0">
+<style>.adpc{display:none}@media (min-width:768px){.adpc{display:block}.adsp{display:none}}</style>
+<div class="adsp"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/d191edd109d003eab9a49dcd12921755"></script>
+<!-- admax --></div>
+<div class="adpc"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/5d00d3256fd2d3ea2ebe9ba8c7add5da"></script>
+<!-- admax --></div>
+</div>
+<!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/192388411"></script><noscript><a href="//xa.shinobi.jp/bin/gg?192388411" target="_blank"><img src="//xa.shinobi.jp/bin/ll?192388411" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
+</body>
+</html>

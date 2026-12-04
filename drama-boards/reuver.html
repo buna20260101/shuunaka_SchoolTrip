@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+<title>王子ルヴェルと三つの心と運命の魔法陣 一枚シート</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --navy:#274d63;
+    --navy-deep:#0f344a;
+    --navy-soft:#e4ebef;
+    --gold:#bf9e51;
+    --gold-strong:#a37f2c;
+    --gold-soft:#f5efdd;
+    --bg:#f4f6f7;
+    --surface:#ffffff;
+    --surface-2:#f8fafb;
+    --text:#152229;
+    --muted:#5d6e77;
+    --line:#d9e1e5;
+    --line-strong:#bccdd4;
+    --unknown-bg:#eef1f2;
+    --unknown-text:#68767e;
+    --unknown-border:#d5dde1;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --navy:#7fa8bc;
+      --navy-deep:#a9c6d4;
+      --navy-soft:#16242c;
+      --gold:#d3b264;
+      --gold-strong:#d3b264;
+      --gold-soft:#292416;
+      --bg:#0e1418;
+      --surface:#172127;
+      --surface-2:#1b2830;
+      --text:#eaf0f3;
+      --muted:#97a8b1;
+      --line:#2a3b44;
+      --line-strong:#3a4f5b;
+      --unknown-bg:#23282b;
+      --unknown-text:#a7b2b8;
+      --unknown-border:#39454c;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Noto Sans JP", system-ui, -apple-system, "Hiragino Sans", sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--navy); text-underline-offset:3px; word-break:break-all}
+  a:focus-visible{outline:2px solid var(--navy); outline-offset:3px; border-radius:4px}
+
+  .wrap{max-width:880px; margin:0 auto; padding:20px 18px 40px}
+  @media(min-width:720px){ .wrap{padding:32px 28px 56px} }
+
+  /* Header */
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    padding-bottom:16px; border-bottom:1px solid var(--line);
+  }
+  .sheet-label{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--navy);
+  }
+  .sheet-label::before{
+    content:""; width:22px; height:1px; background:var(--navy); display:inline-block;
+  }
+  .updated-top{
+    font-size:12.5px; color:var(--muted); display:flex; align-items:center; gap:6px;
+  }
+  .updated-top strong{color:var(--text); font-weight:700}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--navy); flex-shrink:0}
+
+  /* Title block */
+  .title-block{
+    padding:28px 0 8px;
+    position:relative;
+  }
+  .title-block h1{
+    font-family:"Shippori Mincho", serif;
+    font-size:clamp(28px, 6vw, 44px);
+    line-height:1.25; font-weight:800; letter-spacing:.02em;
+    margin:0;
+  }
+  .title-block h1 .small{
+    display:block; font-size:.52em; font-weight:700; letter-spacing:.08em; color:var(--gold-strong);
+    margin-bottom:6px; font-family:"Noto Sans JP", sans-serif;
+  }
+  .lead{
+    margin:16px 0 0; font-size:15px; color:var(--muted); max-width:640px;
+  }
+
+  /* Quick facts strip */
+  .quick{
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:0;
+    margin-top:24px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  }
+  @media(max-width:560px){ .quick{grid-template-columns:1fr} .quick div+div{border-top:1px solid var(--line)} }
+  @media(min-width:561px){ .quick div+div{border-left:1px solid var(--line)} }
+  .quick div{padding:16px 18px}
+  .quick dt{font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--muted); margin:0 0 4px}
+  .quick dd{margin:0; font-weight:700; font-size:15px; line-height:1.4}
+  .quick dd span{font-weight:400; font-size:13px; color:var(--muted)}
+
+  /* Board */
+  .board{
+    margin-top:20px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  }
+  .board-head{
+    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+    padding:16px 20px; background:var(--surface-2); border-bottom:1px solid var(--line);
+  }
+  .board-head h2{margin:0; font-size:14px; letter-spacing:.06em; font-weight:900}
+  .board-head p{margin:0; font-size:12.5px; color:var(--muted)}
+
+  .row{
+    display:grid; grid-template-columns:168px 1fr; gap:0;
+    border-bottom:1px solid var(--line);
+  }
+  .row:last-child{border-bottom:none}
+  @media(max-width:600px){
+    .row{grid-template-columns:1fr}
+    .row dt{border-bottom:none; padding-bottom:2px}
+    .row dd{padding-top:2px}
+  }
+  .row dt{
+    padding:18px 20px; font-size:13px; font-weight:700; letter-spacing:.04em;
+    color:var(--navy-deep); background:color-mix(in srgb, var(--navy-soft) 55%, transparent);
+    display:flex; align-items:flex-start; gap:8px;
+  }
+  @media(max-width:600px){ .row dt{background:transparent; padding:16px 20px 0} }
+  .row dd{margin:0; padding:18px 20px; font-size:15px}
+  @media(max-width:600px){ .row dd{padding:4px 20px 18px} }
+  .row dd p{margin:0}
+  .row dd p + p{margin-top:6px}
+  .sub{font-size:13px; color:var(--muted)}
+
+  .badge-unknown{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12px; font-weight:700; letter-spacing:.06em;
+    color:var(--unknown-text); background:var(--unknown-bg); border:1px solid var(--unknown-border);
+    padding:3px 10px; border-radius:999px; vertical-align:middle;
+  }
+  .badge-confirmed{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12px; font-weight:700; letter-spacing:.06em;
+    color:var(--navy-deep); background:var(--navy-soft); border:1px solid var(--line-strong);
+    padding:3px 10px; border-radius:999px;
+  }
+  .unknown-value{color:var(--muted)}
+  .note{font-size:13px; color:var(--muted); margin-top:6px}
+
+  /* Cast list */
+  .badge-lead{
+    display:inline-flex; align-items:center;
+    font-size:11.5px; font-weight:700; letter-spacing:.08em;
+    color:var(--gold-strong); background:var(--gold-soft); border:1px solid var(--gold);
+    padding:2px 9px; border-radius:999px;
+  }
+  .cast-list{list-style:none; margin:0; padding:0}
+  .cast-item{padding:13px 0; border-bottom:1px solid var(--line)}
+  .cast-item:first-child{padding-top:0}
+  .cast-item:last-child{border-bottom:none; padding-bottom:0}
+  .cast-head{margin:0; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .cast-role{font-size:12.5px; font-weight:700; letter-spacing:.05em; color:var(--gold-strong)}
+  .cast-head strong{font-size:16px}
+  .sns-line{margin:5px 0 0; display:flex; gap:4px 22px; flex-wrap:wrap; font-size:14px}
+  .sns{display:inline-flex; align-items:center; gap:7px}
+  .sns-label{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--muted)}
+  .sns a{display:inline-flex; align-items:center; min-height:32px; font-weight:500}
+  .sns-none{font-size:13px; color:var(--muted)}
+
+  .link-box{
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .link-box a{
+    display:inline-flex; align-items:center; min-height:44px; padding:6px 0;
+    font-size:14.5px; font-weight:500; text-decoration:underline;
+  }
+  .link-label{font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--muted)}
+
+  /* Schedule mini */
+  .schedule-note{
+    margin-top:20px; display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start;
+    background:var(--gold-soft); border:1px solid var(--unknown-border); border-radius:var(--radius); padding:18px 20px;
+  }
+  @media(max-width:520px){ .schedule-note{grid-template-columns:1fr} }
+  .schedule-note .date{
+    font-family:"Shippori Mincho", serif; font-weight:800; font-size:22px; line-height:1.2; white-space:nowrap;
+  }
+  .schedule-note .date span{display:block; font-family:"Noto Sans JP",sans-serif; font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--muted)}
+  .schedule-note p{margin:0; font-size:14px}
+  .schedule-note p strong{font-weight:700}
+
+  /* Footer / update field */
+  .update-field{
+    margin-top:20px; border:1px dashed var(--line-strong); border-radius:var(--radius); padding:18px 20px;
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; background:var(--surface);
+  }
+  .update-field h3{margin:0; font-size:12px; letter-spacing:.12em; font-weight:700; color:var(--muted)}
+  .update-field .datetime{font-size:16px; font-weight:700; margin-top:2px}
+  .update-field .datetime time{font-variant-numeric:tabular-nums}
+  .update-field p{margin:0; font-size:12.5px; color:var(--muted); max-width:420px}
+
+  footer{margin-top:28px; padding-top:16px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+<span class="sheet-label">ドラマ一枚シート</span>
+<span class="updated-top"><span aria-hidden="true" class="dot"></span>更新日時：<strong><time datetime="2026-12-04">2026年12月4日</time></strong></span>
+</div>
+<header class="title-block">
+<h1>王子ルヴェルと<br/>三つの心と運命の魔法陣</h1>
+<p class="lead">放送・出演者・スタッフ・主題歌・配信を、この一枚に書き込んでいくボードです。決まったことから順に足していきます。</p>
+</header>
+<dl aria-label="要点" class="quick">
+<div>
+<dt>放送局</dt>
+<dd>キッズステーション</dd>
+</div>
+<div>
+<dt>放送開始</dt>
+<dd>2027年1月10日（日）<span>24:30〜25:00</span>（＝1月11日（月）0:30〜1:00）</dd>
+</div>
+<div>
+<dt>話数</dt>
+<dd>全6話</dd>
+</div>
+<div>
+<dt>配信</dt>
+<dd>未発表</dd>
+</div>
+</dl>
+<section aria-labelledby="board-title" class="board">
+<div class="board-head">
+<h2 id="board-title">番組情報</h2>
+
+</div>
+<dl style="margin:0">
+<div class="row">
+<dt>タイトル</dt>
+<dd>
+<p><strong>『王子ルヴェルと三つの心と運命の魔法陣』</strong></p>
+</dd>
+</div>
+<div class="row">
+<dt>放送局</dt>
+<dd>
+<p>キッズステーション <span class="badge-confirmed">確定</span></p>
+<p class="sub">2027年1月10日（日）24:30〜 放送開始 ／ 各話15分・1回2話</p>
+</dd>
+</div>
+<div class="row"> <dt>イベント</dt> <dd> <p>2027年3月28日（日）有楽町朝日ホール（登壇者・詳細は未発表）</p> </dd> </div> <div class="row">
+<dt>出演者</dt>
+<dd>
+<ul class="cast-list">
+<li class="cast-item">
+<p class="cast-head"><span class="cast-role">ルヴェル</span><strong>日野友輔</strong><span class="badge-lead">主演</span></p>
+<p class="sns-line">
+<span class="sns"><span class="sns-label">X</span><a href="https://x.com/hinoyusuke63" rel="noopener" target="_blank">@hinoyusuke63</a></span>
+<span class="sns"><span class="sns-label">Instagram</span><a href="https://www.instagram.com/hinoyusuke63" rel="noopener" target="_blank">@hinoyusuke63</a></span>
+</p>
+</li>
+<li class="cast-item">
+<p class="cast-head"><span class="cast-role">セドラン</span><strong>鈴木秀脩</strong></p>
+<p class="sns-line">
+<span class="sns"><span class="sns-label">X</span><a href="https://x.com/hide_szk7" rel="noopener" target="_blank">@hide_szk7</a></span>
+<span class="sns"><span class="sns-label">Instagram</span><a href="https://www.instagram.com/hide_szk7" rel="noopener" target="_blank">@hide_szk7</a></span>
+</p>
+</li>
+<li class="cast-item">
+<p class="cast-head"><span class="cast-role">相模・ザン</span><strong>浅沼晋太郎</strong></p>
+<p class="sns-line">
+<span class="sns"><span class="sns-label">Instagram</span><a href="https://www.instagram.com/shintaroasanuma_official" rel="noopener" target="_blank">@shintaroasanuma_official</a></span>
+<span class="sns-none">（事務所管理の公式アカウント）</span>
+</p>
+</li>
+<li class="cast-item">
+<p class="cast-head"><span class="cast-role">美希</span><strong>八木美樹</strong></p>
+<p class="sns-line">
+<span class="sns"><span class="sns-label">X</span><a href="https://x.com/miki_yagi_staff" rel="noopener" target="_blank">@miki_yagi_staff</a></span>
+<span class="sns"><span class="sns-label">Instagram</span><a href="https://www.instagram.com/miki_yagi.official" rel="noopener" target="_blank">@miki_yagi.official</a></span>
+</p>
+</li>
+<li class="cast-item">
+<p class="cast-head"><span class="cast-role">リシェド</span><strong>原田旺慈</strong></p>
+<p class="sns-line">
+<span class="sns"><span class="sns-label">Instagram</span><a href="https://www.instagram.com/sevenic_oju" rel="noopener" target="_blank">@sevenic_oju</a></span>
+</p>
+</li>
+<li class="cast-item">
+<p class="cast-head"><span class="cast-role">バルザス</span><strong>馬場良馬</strong></p>
+<p class="sns-line">
+<span class="sns"><span class="sns-label">X</span><a href="https://x.com/ryoma_baba" rel="noopener" target="_blank">@ryoma_baba</a></span>
+<span class="sns"><span class="sns-label">Instagram</span><a href="https://www.instagram.com/ryoma_baba" rel="noopener" target="_blank">@ryoma_baba</a></span>
+</p>
+</li>
+<li class="cast-item">
+<p class="cast-head"><span class="cast-role">魔術師</span><strong>吉野おいなり君</strong></p>
+<p class="sns-line">
+<span class="sns"><span class="sns-label">X</span><a href="https://x.com/mezonmezonme" rel="noopener" target="_blank">@mezonmezonme</a></span>
+<span class="sns"><span class="sns-label">Instagram</span><a href="https://www.instagram.com/yoshino7356" rel="noopener" target="_blank">@yoshino7356</a></span>
+</p>
+</li>
+</ul>
+</dd>
+</div>
+<div class="row">
+<dt>スタッフ</dt>
+<dd>
+<p>原案：西村静佳</p> <p>監督：谷健二</p>
+<p>脚本：今西祐子（1〜6話）・村田こけし（1話）</p>
+<p>チーフプロデューサー：竹内亮太</p>
+<p>プロデューサー：赤間俊秀</p>
+<p>制作：vivito</p>
+<p>制作協力：セブンフィルム</p>
+<p>製作著作：「王子ルヴェルと三つの心と運命の魔法陣」製作委員会</p>
+</dd>
+</div>
+<div class="row">
+<dt>主題歌</dt>
+<dd>
+<p><span class="badge-unknown">未発表</span> <strong>COMING SOON</strong></p>
+<p class="note">発表があり次第、曲名・アーティストをここに追加します。</p>
+</dd>
+</div>
+<div class="row">
+<dt>配信の有無</dt>
+<dd>
+
+<p class="note">配信があるかどうか、確認でき次第ここを更新します。</p>
+</dd>
+</div>
+<div class="row">
+<dt>配信サイト<br/>アドレス</dt>
+<dd>
+
+<p class="note">配信先が分かり次第、アドレスをそのまま貼ってタップで開ける形にします。</p>
+</dd>
+</div>
+<div class="row">
+<dt>公式サイト</dt>
+<dd>
+<div class="link-box">
+<a href="https://allall-project.my.canva.site/dahx4le8-0o" rel="noopener" target="_blank">https://allall-project.my.canva.site/dahx4le8-0o</a>
+</div>
+</dd>
+</div>
+<div class="row">
+<dt>公式SNS</dt>
+<dd>
+<div class="link-box">
+<span class="link-label">公式X</span>
+<p style="margin:0; font-size:15px; font-weight:700"><a href="https://x.com/prince_reuver" rel="noopener" target="_blank">@prince_reuver</a></p>
+<span class="link-label" style="margin-top:10px">公式YouTube</span>
+<a href="https://www.youtube.com/@prince_reuver" rel="noopener" target="_blank">https://www.youtube.com/@prince_reuver</a>
+</div>
+</dd>
+</div>
+</dl>
+</section>
+<aside aria-label="放送開始" class="schedule-note">
+<div class="date"><span>放送開始</span>2027.01.10</div>
+<p><strong>キッズステーションで 2027年1月10日（日）24:30〜 開始。</strong><br/>各話15分、1回に2話ずつ放送。再放送は、確認でき次第このシートに足します。</p>
+</aside>
+<section aria-labelledby="update-title" class="update-field">
+<div>
+<h3 id="update-title">更新日時</h3>
+<p class="datetime"><time datetime="2026-12-04">2026年12月4日（金）</time></p>
+</div>
+<p>新しい情報が入るたびに、この日時を書き換えて更新します。いまの内容は上記の日付時点のものです。</p>
+</section>
+<footer>
+<span>『王子ルヴェルと三つの心と運命の魔法陣』一枚シート</span>
+<span>キッズステーション ／ 2027年1月10日（日）24:30〜開始</span>
+<span style="flex-basis:100%">配色は公式サイトの配色を参考に使用（基調の濃紺 #0F344A／タイトルの金 #BF9E51 系）。画像の出典：キッズステーション番組ページ <a href="https://www.kids-station.com/programs/KS11002234" rel="noopener" target="_blank">https://www.kids-station.com/programs/KS11002234</a></span>
+</footer>
+</div>
+<div style="text-align:center;margin:16px 0">
+<style>.adpc{display:none}@media (min-width:768px){.adpc{display:block}.adsp{display:none}}</style>
+<div class="adsp"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/d191edd109d003eab9a49dcd12921755"></script>
+<!-- admax --></div>
+<div class="adpc"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/5d00d3256fd2d3ea2ebe9ba8c7add5da"></script>
+<!-- admax --></div>
+</div>
+<!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/192388416"></script><noscript><a href="//xa.shinobi.jp/bin/gg?192388416" target="_blank"><img src="//xa.shinobi.jp/bin/ll?192388416" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
+</body>
+</html>
