@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+<title>キスは捜査のあとで 一枚シート</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --accent:#e70012;
+    --accent-deep:#a8000d;
+    --accent-tint:#fdecea;
+    --ink:#1a1a1a;
+    --ink-2:#4c4c4c;
+    --ink-3:#767676;
+    --bg:#f4f4f4;
+    --card:#ffffff;
+    --line:#dedede;
+    --line-strong:#c6c6c6;
+    --amber:#9a6b12;
+    --amber-bg:#fdf3d7;
+    --amber-line:#e8d48a;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --accent:#ff4653;
+      --accent-deep:#ffb3b9;
+      --accent-tint:#2e1518;
+      --ink:#f0f0f0;
+      --ink-2:#bcbcbc;
+      --ink-3:#8e8e8e;
+      --bg:#131313;
+      --card:#1e1e1e;
+      --line:#2e2e2e;
+      --line-strong:#3d3d3d;
+      --amber:#e8c96a;
+      --amber-bg:#2e2a16;
+      --amber-line:#5a5228;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-underline-offset:3px}
+  .sheet{
+    max-width:880px;
+    margin:0 auto;
+    padding:20px 16px 40px;
+  }
+  @media(min-width:720px){ .sheet{padding:32px 24px 56px} }
+
+  /* Header */
+  .kicker{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-size:12px; letter-spacing:.14em; font-weight:700;
+    color:var(--accent); text-transform:uppercase;
+  }
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+  h1{
+    font-family:"Shippori Mincho",serif;
+    font-size:clamp(32px,7vw,52px);
+    line-height:1.15; font-weight:800; letter-spacing:.02em;
+    margin:12px 0 6px;
+    /* キービジュアルのタイトルを貫く赤いライン */
+    background-image:linear-gradient(var(--accent),var(--accent));
+    background-repeat:no-repeat;
+    background-size:100% .16em;
+    background-position:0 60%;
+  }
+  .en-title{
+    font-size:15px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--ink-2); font-weight:500; margin:0;
+  }
+  .en-title b{color:var(--ink); font-weight:700}
+  .meta-bar{
+    margin-top:18px;
+    display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center;
+    padding:12px 14px;
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    font-size:13.5px;
+  }
+  .meta-bar .item{display:flex; gap:7px; align-items:baseline}
+  .meta-bar .label{font-size:11px; letter-spacing:.1em; font-weight:700; color:var(--ink-3); white-space:nowrap}
+  .meta-bar .value{font-weight:700}
+  .updated{
+    margin-left:auto;
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--accent-tint); color:var(--accent-deep);
+    border:1px solid var(--line);
+    padding:6px 10px; border-radius:999px; font-size:12.5px; font-weight:700; white-space:nowrap;
+  }
+  .updated::before{content:""; width:7px;height:7px;border-radius:50%;background:var(--accent); flex:none}
+
+  /* Layout */
+  .grid{
+    display:grid; grid-template-columns:1fr; gap:14px; margin-top:14px;
+  }
+  @media(min-width:720px){
+    .grid{grid-template-columns:1fr 1fr}
+    .span2{grid-column:span 2}
+  }
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 18px 16px;
+  }
+  .card-head{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  .card-head h2{
+    font-size:13px; letter-spacing:.14em; font-weight:900; margin:0;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card-head h2 .num{
+    width:26px;height:26px; border-radius:7px; background:var(--accent); color:#fff;
+    display:grid; place-items:center; font-size:13px; letter-spacing:0; flex:none;
+  }
+  @media (prefers-color-scheme: dark){ .card-head h2 .num{color:#1a1a1a} }
+  .status{
+    font-size:11.5px; font-weight:800; letter-spacing:.06em; padding:4px 8px; border-radius:999px; white-space:nowrap;
+  }
+  .status.ok{background:var(--accent-tint); color:var(--accent-deep); border:1px solid var(--line-strong)}
+  .status.unknown{background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-line)}
+
+  dl{margin:0}
+  .row{display:flex; gap:14px; padding:9px 0; border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:none; padding-bottom:2px}
+  .row:first-child{padding-top:2px}
+  dt{flex:0 0 108px; font-size:12.5px; font-weight:700; color:var(--ink-3); letter-spacing:.04em; padding-top:2px}
+  dd{margin:0; flex:1; font-size:15.5px; font-weight:600; line-height:1.55}
+  dd small{display:block; font-size:13px; font-weight:400; color:var(--ink-2); margin-top:2px}
+  .unknown-text{color:var(--amber); font-weight:800; font-size:14px; letter-spacing:.04em}
+  .unknown-note{font-size:13px; color:var(--ink-2); font-weight:400; margin-top:2px}
+
+  /* Cast */
+  .cast-list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+  .cast-item{
+    display:flex; align-items:center; gap:12px;
+    border:1px solid var(--line); border-radius:10px; padding:12px 13px;
+    background:color-mix(in srgb, var(--card) 92%, var(--accent-tint));
+  }
+  .avatar{
+    width:44px;height:44px; border-radius:50%; flex:none;
+    background:var(--accent); color:#fff; display:grid; place-items:center;
+    font-family:"Shippori Mincho",serif; font-weight:800; font-size:18px;
+  }
+  @media (prefers-color-scheme: dark){ .avatar{color:#1a1a1a} }
+  .cast-item .name{font-size:17px; font-weight:800; line-height:1.3}
+  .cast-item .role{font-size:12.5px; color:var(--ink-2)}
+  .cast-item .sns{display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:3px; font-size:13px}
+  .cast-item .sns a{font-weight:700; text-decoration:none}
+  .cast-item .sns a:hover{text-decoration:underline}
+  .cast-item .sns .sns-label{font-size:11px; font-weight:800; letter-spacing:.06em; color:var(--ink-3); margin-right:4px}
+  .badge-lead{
+    margin-left:auto; flex:none; font-size:11px; font-weight:800; letter-spacing:.06em;
+    background:var(--ink); color:var(--bg); padding:5px 8px; border-radius:999px; white-space:nowrap;
+  }
+  .cast-plus{font-size:13.5px; color:var(--ink-2); padding:2px 2px 0}
+
+  /* Theme song */
+  .song{display:flex; gap:14px; align-items:flex-start}
+  .song-icon{
+    width:48px;height:48px; border-radius:10px; flex:none;
+    background:var(--accent-tint); border:1px solid var(--line);
+    display:grid; place-items:center; font-size:22px;
+  }
+  .song .artist{font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--accent)}
+  .song .title{font-family:"Shippori Mincho",serif; font-size:24px; font-weight:800; line-height:1.25; margin:2px 0 0}
+  .song .title::before{content:"「"} .song .title::after{content:"」"}
+
+  /* Streaming */
+  .stream-hero{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+  .stream-badge{
+    font-size:20px; font-weight:900; display:inline-flex; align-items:center; gap:8px;
+  }
+  .stream-badge::before{content:"●"; color:var(--accent); font-size:14px}
+  .link-row{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;
+  }
+  .btn-link{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px;
+    padding:10px 14px; border-radius:10px; border:1px solid var(--line-strong);
+    background:var(--card); color:var(--ink); text-decoration:none; font-weight:700; font-size:14px;
+  }
+  .btn-link:active{transform:translateY(1px)}
+  .btn-link.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-link.primary{color:#1a1a1a} }
+  .btn-link .handle{font-weight:500; color:inherit; opacity:.85; font-size:13px}
+  .url-note{font-size:13px; color:var(--ink-2); word-break:break-all}
+  .url-note code{font-family:ui-monospace,monospace; font-size:12.5px; background:var(--accent-tint); padding:2px 6px; border-radius:6px; color:var(--accent-deep)}
+
+  /* Live / Spaces records */
+  .live-entry{border:1px solid var(--line); border-radius:10px; padding:12px 13px; background:color-mix(in srgb, var(--card) 92%, var(--accent-tint))}
+  .live-entry + .live-entry{margin-top:10px}
+  .live-entry .live-head{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin-bottom:6px}
+  .live-kind{
+    font-size:11px; font-weight:800; letter-spacing:.06em; padding:4px 8px; border-radius:999px; white-space:nowrap;
+    background:var(--accent-tint); color:var(--accent-deep); border:1px solid var(--line-strong);
+  }
+  .live-date{font-size:15.5px; font-weight:800}
+  .live-entry p{margin:0; font-size:14.5px; line-height:1.6}
+  .live-entry p + p{margin-top:3px}
+  .live-entry .who{font-weight:700}
+  .live-entry .src{font-size:13px; color:var(--ink-2)}
+
+  /* Common format note */
+  .format-note{
+    margin-top:14px; border:1px dashed var(--line-strong); border-radius:var(--radius);
+    padding:14px 16px; background:transparent;
+  }
+  .format-note h3{margin:0 0 6px; font-size:12px; letter-spacing:.12em; font-weight:900; color:var(--ink-2)}
+  .format-note p{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.7}
+  .format-note ul{margin:6px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink-2)}
+  footer{margin-top:18px; font-size:12.5px; color:var(--ink-3); display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between}
+  @media print{
+    body{background:#fff} .sheet{max-width:none}
+    .btn-link{border-color:#999}
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+<!-- ===== ヘッダー ===== -->
+<div class="kicker"><span class="dot"></span> ドラマ 一枚シート <span aria-hidden="true">·</span> 共通フォーマット</div>
+<h1>キスは捜査のあとで</h1>
+<p class="en-title">English Title — <b>Duty First, Kiss Later</b></p>
+<div aria-label="シート情報" class="meta-bar">
+<div class="item"><span class="label">放送局</span><span class="value">ABCテレビ（朝日放送）</span></div>
+<div class="item"><span class="label">配信</span><span class="value">あり</span></div>
+<div class="item"><span class="label">公式X</span><span class="value">@dramal_abctv</span></div>
+<div class="item"><span class="label">公式サイト</span><span class="value">ABCテレビ番組ページ</span></div>
+<div class="updated">最終更新：2026年12月4日（金）</div>
+</div>
+<div class="grid">
+<!-- 1 基本情報 -->
+<section aria-labelledby="h-basic" class="card span2">
+<div class="card-head">
+<h2 id="h-basic"><span class="num">1</span>基本情報</h2>
+<span class="status ok">確認済みあり</span>
+</div>
+<dl>
+<div class="row">
+<dt>タイトル</dt>
+<dd>『キスは捜査のあとで』<small>英題：Duty First, Kiss Later</small></dd>
+</div>
+<div class="row">
+<dt>放送局</dt>
+<dd>ABCテレビ（朝日放送）</dd>
+</div>
+<div class="row">
+<dt>公式サイト</dt>
+<dd>ABCテレビ 番組公式ページ<small>https://www.asahi.co.jp/kissato/</small></dd>
+</div>
+<div class="row">
+<dt>公式SNS</dt>
+<dd>X：@dramal_abctv<br/>Instagram：@dramal_abctv<br/>TikTok：@kissato_abc</dd>
+</div>
+</dl>
+<div class="link-row">
+<a class="btn-link primary" href="https://www.asahi.co.jp/kissato/" rel="noopener noreferrer" target="_blank">公式サイトを開く <span class="handle">asahi.co.jp/kissato ↗</span></a>
+<a class="btn-link" href="https://x.com/dramal_abctv" rel="noopener noreferrer" target="_blank">公式X <span class="handle">@dramal_abctv ↗</span></a>
+<a class="btn-link" href="https://www.instagram.com/dramal_abctv" rel="noopener noreferrer" target="_blank">公式Instagram <span class="handle">@dramal_abctv ↗</span></a>
+<a class="btn-link" href="https://www.tiktok.com/@kissato_abc" rel="noopener noreferrer" target="_blank">公式TikTok <span class="handle">@kissato_abc ↗</span></a>
+</div>
+<p class="url-note" style="margin:10px 0 0">公式サイトURL（そのまま）：<code>https://www.asahi.co.jp/kissato/</code></p>
+<p class="url-note" style="margin:6px 0 0">公式X URL（そのまま）：<code>https://x.com/dramal_abctv</code></p>
+</section>
+<!-- 2 出演者 -->
+<section aria-labelledby="h-cast" class="card">
+<div class="card-head">
+<h2 id="h-cast"><span class="num">2</span>出演者</h2>
+<span class="status ok">W主演 確認済み</span>
+</div>
+<ul class="cast-list">
+<li class="cast-item">
+<span aria-hidden="true" class="avatar">渡</span>
+<span>
+<span class="name">渡部秀</span><br/><span class="role">主演</span>
+<span class="sns">
+<a href="https://x.com/shu_wa1026" rel="noopener noreferrer" target="_blank"><span class="sns-label">X</span>@shu_wa1026</a>
+<a href="https://www.instagram.com/shu_samurai" rel="noopener noreferrer" target="_blank"><span class="sns-label">IG</span>@shu_samurai</a>
+</span>
+</span>
+<span class="badge-lead">W主演</span>
+</li>
+<li class="cast-item">
+<span aria-hidden="true" class="avatar">齋</span>
+<span>
+<span class="name">齋藤璃佑</span><br/><span class="role">主演</span>
+<span class="sns">
+<a href="https://x.com/saitoryu616" rel="noopener noreferrer" target="_blank"><span class="sns-label">X</span>@saitoryu616</a>
+<a href="https://www.instagram.com/saitoryu_616_official" rel="noopener noreferrer" target="_blank"><span class="sns-label">IG</span>@saitoryu_616_official</a>
+</span>
+</span>
+<span class="badge-lead">W主演</span>
+</li>
+<li class="cast-item">
+<span aria-hidden="true" class="avatar">工</span>
+<span>
+<span class="name">工藤遥</span><br/><span class="role">メインキャスト</span>
+<span class="sns">
+<a href="https://x.com/Haruka_Kudo1027" rel="noopener noreferrer" target="_blank"><span class="sns-label">X</span>@Haruka_Kudo1027</a>
+<a href="https://www.instagram.com/haruka_kudo.official" rel="noopener noreferrer" target="_blank"><span class="sns-label">IG</span>@haruka_kudo.official</a>
+</span>
+</span>
+</li>
+<li class="cast-item">
+<span aria-hidden="true" class="avatar">金</span>
+<span>
+<span class="name">金井勇太</span><br/><span class="role">メインキャスト</span>
+<span class="sns">
+<a href="https://x.com/UtaKanai" rel="noopener noreferrer" target="_blank"><span class="sns-label">X</span>@UtaKanai</a>
+<a href="https://www.instagram.com/utakanai" rel="noopener noreferrer" target="_blank"><span class="sns-label">IG</span>@utakanai</a>
+</span>
+</span>
+</li>
+<li class="cast-item">
+<span aria-hidden="true" class="avatar">渋</span>
+<span>
+<span class="name">渋江譲二</span><br/><span class="role">メインキャスト</span>
+<span class="sns">
+<a href="https://x.com/shibue0315" rel="noopener noreferrer" target="_blank"><span class="sns-label">X</span>@shibue0315</a>
+<a href="https://www.instagram.com/shibue0315" rel="noopener noreferrer" target="_blank"><span class="sns-label">IG</span>@shibue0315</a>
+</span>
+</span>
+</li>
+<li class="cast-item">
+<span aria-hidden="true" class="avatar">小</span>
+<span>
+<span class="name">小方蒼介</span><br/><span class="role">メインキャスト</span>
+<span class="sns">
+<a href="https://x.com/ogatasosuke1214" rel="noopener noreferrer" target="_blank"><span class="sns-label">X</span>@ogatasosuke1214</a>
+</span>
+</span>
+</li>
+<li class="cast-item">
+<span aria-hidden="true" class="avatar">矢</span>
+<span>
+<span class="name">矢柴俊博</span><br/><span class="role">メインキャスト</span>
+<span class="sns">
+<a href="https://x.com/yashiba848" rel="noopener noreferrer" target="_blank"><span class="sns-label">X</span>@yashiba848</a>
+</span>
+</span>
+</li>
+</ul>
+
+</section>
+<!-- 3 スタッフ -->
+<section aria-labelledby="h-staff" class="card">
+<div class="card-head">
+<h2 id="h-staff"><span class="num">3</span>スタッフ</h2>
+
+</div>
+<dl>
+<div class="row">
+<dt>スタッフ</dt>
+<dd>演出：大内隆弘・浅見佳史</dd>
+</div>
+</dl>
+</section>
+<!-- 4 主題歌 -->
+<section aria-labelledby="h-song" class="card">
+<div class="card-head">
+<h2 id="h-song"><span class="num">4</span>主題歌</h2>
+<span class="status ok">確認済み</span>
+</div>
+<div class="song">
+<div aria-hidden="true" class="song-icon">♪</div>
+<div>
+<div class="artist">OCTPATH</div>
+<p class="song title">なつめき</p>
+</div>
+</div>
+<dl style="margin-top:12px">
+<div class="row">
+<dt>アーティスト</dt><dd>OCTPATH</dd>
+</div>
+<div class="row">
+<dt>曲名</dt><dd>なつめき</dd>
+</div> <div class="row"> <dt>オープニング曲</dt><dd>THE SUPER FRUIT「推し変禁止条例」</dd> </div>
+</dl>
+</section>
+<!-- 5 配信 -->
+<section aria-labelledby="h-stream" class="card">
+<div class="card-head">
+<h2 id="h-stream"><span class="num">5</span>配信</h2>
+<span class="status ok">配信あり</span>
+</div>
+<div class="stream-hero">
+<span class="stream-badge">配信あり</span>
+</div>
+<dl>
+<div class="row">
+<dt>配信の有無</dt>
+<dd>あり</dd>
+</div>
+<div class="row">
+<dt>配信サイト<br/>アドレス</dt>
+<dd><div class="unknown-note">配信先が確定し、作品ページのアドレスが確認できたらここにそのまま貼ります。</div></dd>
+</div>
+</dl>
+</section>
+<!-- 6 インスタライブ・スペース記録 -->
+<section aria-labelledby="h-live" class="card span2">
+<div class="card-head">
+<h2 id="h-live"><span class="num">6</span>インスタライブ・スペース記録</h2>
+<span class="status ok">1件</span>
+</div>
+<div class="live-entry">
+<div class="live-head">
+<span class="live-kind">インスタライブ</span>
+<span class="live-date">2026年12月9日 20:00〜（予定）</span>
+</div>
+<p><span class="who">齋藤璃佑</span>のインスタライブ（年内最後）。20:20からはFC生配信。</p>
+<p class="src">確認：本人のXポストで告知</p>
+</div>
+<p class="cast-plus" style="margin-top:10px">Xのスペースの記録は、確認できたものがありません。終了したものも含め、確認できた記録だけをここに残します。</p>
+</section>
+</div>
+<!-- 共通フォーマット -->
+<section aria-labelledby="h-format" class="format-note">
+<h3 id="h-format">このシートの決まり — 全ドラマ共通</h3>
+
+<ul>
+<li>タイトル ／ 放送局 ／ 公式サイト ／ 公式SNS ／ 出演者 ／ スタッフ ／ 主題歌 ／ 配信の有無 ／ 配信サイトアドレス ／ インスタライブ・スペース記録</li>
+<li>新しい確定情報が入ったら、その場でこの一枚を更新し、下の更新日時を書き換えます</li>
+</ul>
+<p style="margin-top:10px">このシートの色は、公式サイト（https://www.asahi.co.jp/kissato/）のキービジュアルから採取した色です。モノクロームを基調に、タイトルを貫く赤 #E70012 をアクセントにしています。</p>
+</section>
+<footer>
+<span>『キスは捜査のあとで』一枚シート — 確認済みの情報のみを掲載</span>
+<span>更新日時：<time datetime="2026-12-04">2026年12月4日</time></span>
+</footer>
+</main>
+<div style="text-align:center;margin:16px 0">
+<style>.adpc{display:none}@media (min-width:768px){.adpc{display:block}.adsp{display:none}}</style>
+<div class="adsp"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/d191edd109d003eab9a49dcd12921755"></script>
+<!-- admax --></div>
+<div class="adpc"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/5d00d3256fd2d3ea2ebe9ba8c7add5da"></script>
+<!-- admax --></div>
+</div>
+<!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/192388408"></script><noscript><a href="//xa.shinobi.jp/bin/gg?192388408" target="_blank"><img src="//xa.shinobi.jp/bin/ll?192388408" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
+</body>
+</html>
