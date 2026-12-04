@@ -1,334 +1,80 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="各ドラマの基本情報を1枚にまとめたシートです。色は公式キービジュアルから計算したイメージカラーです。">
-<link rel="icon" href="data:,">
-<title>ドラマ一枚シート</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ドラマ一枚シート 一覧</title>
 <style>
-  :root{
-    --bg:#f7f8f7;
-    --surface:#ffffff;
-    --text:#1a2320;
-    --muted:#5c6b66;
-    --line:#dde3e0;
-    --accent:#00695c;
-    --hover:#f0f5f3;
-    --new:#d32f2f;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#121615;
-      --surface:#1c2220;
-      --text:#eef2f0;
-      --muted:#a7b5b0;
-      --line:#2e3835;
-      --accent:#4db6a6;
-      --hover:#242e2b;
-      --new:#ff6f6f;
-    }
-  }
+  :root{--ink:#22302c; --muted:#68766f; --line:#dde5e0; --bg:#f7f8f6; --surface:#ffffff;}
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",YuGothic,system-ui,-apple-system,sans-serif;
-    line-height:1.7;
-    font-size:16px;
-  }
-  .wrap{
-    max-width:760px;
-    margin:0 auto;
-    padding:28px 18px 40px;
-  }
-
-  /* ===== 外側の畳める箱 ===== */
-  details.block{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:16px;
-    overflow:hidden;
-  }
-  details.block > summary{
-    list-style:none;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:18px 18px;
-    min-height:64px;
-    -webkit-tap-highlight-color:transparent;
-  }
-  details.block > summary::-webkit-details-marker{display:none}
-  details.block > summary:hover{background:var(--hover)}
-  details.block > summary:focus-visible{
-    outline:2px solid var(--accent);
-    outline-offset:-2px;
-  }
-  .block-title{
-    flex:1;
-    min-width:0;
-    font-size:22px;
-    font-weight:800;
-    line-height:1.35;
-    letter-spacing:.01em;
-  }
-  .block-count{
-    flex:none;
-    font-size:13px;
-    color:var(--muted);
-    font-variant-numeric:tabular-nums;
-  }
-  .chev{
-    flex:none;
-    width:26px;
-    height:26px;
-    display:grid;
-    place-items:center;
-    color:var(--muted);
-    font-size:18px;
-    line-height:1;
-    transition:transform .2s ease;
-  }
-  details[open ] > summary .chev{transform:rotate(90deg)}
-  @media (prefers-reduced-motion: reduce){
-    .chev{transition:none}
-  }
-  .block-body{
-    border-top:1px solid var(--line);
-    padding:16px 18px 8px;
-  }
-  .lead{
-    margin:0;
-    color:var(--muted);
-    font-size:15px;
-    line-height:1.8;
-  }
-  .meta{
-    margin:12px 0 4px;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    font-size:13px;
-    color:var(--muted);
-    background:var(--bg);
-    border:1px solid var(--line);
-    padding:5px 12px;
-    border-radius:999px;
-  }
-  .meta::before{
-    content:"";
-    width:7px;height:7px;border-radius:50%;
-    background:var(--accent);
-    flex:none;
-  }
-
-  /* ===== 作品リスト ===== */
-  ul.list{
-    list-style:none;
-    margin:14px 0 10px;
-    padding:0;
-    border-top:1px solid var(--line);
-  }
-  ul.list li + li{
-    border-top:1px solid var(--line);
-  }
-  .year-head{
-    padding:12px 4px 6px;
-    font-size:15px;
-    font-weight:800;
-    letter-spacing:.04em;
-    color:var(--text);
-  }
-  ul.list li.year-head:first-child{
-    padding-top:2px;
-  }
-  a.item{
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    padding:9px 4px;
-    min-height:44px;
-    color:inherit;
-    text-decoration:none;
-    line-height:1.6;
-  }
-  a.item:hover, a.item:focus-visible{
-    background:var(--hover);
-  }
-  a.item:focus-visible{
-    outline:2px solid var(--accent);
-    outline-offset:-2px;
-  }
-  .chip{
-    flex:none;
-    width:10px;
-    height:10px;
-    border-radius:50%;
-    background:var(--c);
-    box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
-    transform:translateY(-1px);
-  }
-  .date{
-    flex:0 0 7.8em;
-    font-size:13px;
-    color:var(--muted);
-    font-variant-numeric:tabular-nums;
-    letter-spacing:.02em;
-    white-space:nowrap;
-  }
-  .title{
-    flex:1;
-    min-width:0;
-    font-weight:600;
-    font-size:15.5px;
-  }
-  .new{
-    color:var(--new);
-    font-size:12px;
-    font-weight:800;
-    letter-spacing:.06em;
-    margin-left:8px;
-    vertical-align:2px;
-    white-space:nowrap;
-  }
-  .arrow{
-    flex:none;
-    color:var(--muted);
-    font-size:16px;
-    line-height:1;
-  }
-  @media (min-width:640px){
-    .wrap{padding:40px 24px 56px}
-    details.block > summary{padding:20px 22px}
-    .block-title{font-size:25px}
-    .block-body{padding:18px 22px 10px}
-    a.item{padding:10px 6px}
-    .title{font-size:16px}
-  }
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;}
+  header{max-width:1080px; margin:0 auto; padding:28px 18px 6px;}
+  h1{font-size:22px; margin:0 0 6px;}
+  header p{margin:0; color:var(--muted); font-size:13.5px;}
+  .grid{max-width:1080px; margin:0 auto; padding:18px; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px;}
+  @media (min-width:700px){ .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));} }
+  .card{display:block; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; text-decoration:none; color:var(--ink);}
+  .thumb{position:relative; overflow:hidden; aspect-ratio:4/5; background:#fff; border-bottom:1px solid var(--line);}
+  .thumb iframe{width:300%; height:300%; transform:scale(.3333); transform-origin:0 0; border:0; pointer-events:none;}
+  .card-title{display:flex; align-items:center; gap:8px; padding:10px 12px; font-size:13.5px; font-weight:700; line-height:1.45;}
+  .dot{flex:0 0 auto; width:10px; height:10px; border-radius:999px;}
+  footer{max-width:1080px; margin:0 auto; padding:4px 18px 30px; color:var(--muted); font-size:12.5px;}
 </style>
+<script src="https://adm.shinobi.jp/s/d191edd109d003eab9a49dcd12921755"></script>
 </head>
 <body>
-<div class="wrap">
-  <details class="block">
-    <summary>
-      <span class="block-title">ドラマ一枚シート</span>
-      <span class="block-count">全11作品</span>
-      <span class="chev" aria-hidden="true">›</span>
-    </summary>
-    <div class="block-body">
-      <p class="lead">各ドラマの基本情報を1枚にまとめたシートです。色は公式キービジュアルから計算したイメージカラーです。</p>
-      <p class="meta">最終更新：2026年12月4日</p>
-
-      <ul class="list">
-        <li class="year-head">2026年</li>
-        <li>
-          <a class="item" href="kisuato.html">
-            <span class="chip" style="--c:#e70012" aria-hidden="true"></span>
-            <span class="date">2026年7月26日</span>
-            <span class="title">キスは捜査のあとで</span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="aotomidori.html">
-            <span class="chip" style="--c:#2b74a7" aria-hidden="true"></span>
-            <span class="date">2026年10月5日</span>
-            <span class="title">青と碧<span class="new">NEW</span></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="anakoro.html">
-            <span class="chip" style="--c:#851e21" aria-hidden="true"></span>
-            <span class="date">2026年10月8日</span>
-            <span class="title">あなたを殺す旅</span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="shugaku.html">
-            <span class="chip" style="--c:#004ea2" aria-hidden="true"></span>
-            <span class="date">2026年10月18日</span>
-            <span class="title">修学旅行で仲良くないグループに入りました<span class="new">NEW</span></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="omakiss.html">
-            <span class="chip" style="--c:#ed8873" aria-hidden="true"></span>
-            <span class="date">2026年10月19日</span>
-            <span class="title">お前のほうからキスしてくれよ<span class="new">NEW</span></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="hanakimi.html">
-            <span class="chip" style="--c:#e74291" aria-hidden="true"></span>
-            <span class="date">2026年12月5日</span>
-            <span class="title">花ざかりの君たちへ<span class="new">NEW</span></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="40madeni.html">
-            <span class="chip" style="--c:#0495c4" aria-hidden="true"></span>
-            <span class="date">2026年12月25日（映画化記念特番）</span>
-            <span class="title">40までにしたい10のこと<span class="new">NEW</span></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
-        <li class="year-head">2027年</li>
-        <li>
-          <a class="item" href="noisy.html">
-            <span class="chip" style="--c:#ef5198" aria-hidden="true"></span>
-            <span class="date">2027年1月</span>
-            <span class="title">ノイジールームメイト<span class="new">NEW</span></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="reuver.html">
-            <span class="chip" style="--c:#0f344a" aria-hidden="true"></span>
-            <span class="date">2027年1月10日</span>
-            <span class="title">王子ルヴェルと三つの心と運命の魔法陣<span class="new">NEW</span></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="yesno.html">
-            <span class="chip" style="--c:#6ca2c5" aria-hidden="true"></span>
-            <span class="date">2027年1月18日</span>
-            <span class="title">イエスかノーか半分か<span class="new">NEW</span></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
-        <li>
-          <a class="item" href="himitsu.html">
-            <span class="chip" style="--c:#e00080" aria-hidden="true"></span>
-            <span class="date">2027年3月</span>
-            <span class="title">秘密の間柄<span class="new">NEW</span></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </li>
-      </ul>
-
-    </div>
-  </details>
-</div>
-<div style="text-align:center;margin:16px 0">
-<style>.adpc{display:none}@media (min-width:768px){.adpc{display:block}.adsp{display:none}}</style>
-<div class="adsp"><!-- admax -->
-<script src="https://adm.shinobi.jp/s/d191edd109d003eab9a49dcd12921755"></script>
-<!-- admax --></div>
-<div class="adpc"><!-- admax -->
+<header>
+<h1>ドラマ一枚シート 一覧</h1>
+<p>ミニチュアをタップすると、その作品の一枚シートが丸ごと開きます。</p>
+</header>
+<main class="grid">
+<a class="card" href="kisuato.html">
+<div class="thumb"><iframe src="kisuato.html" loading="lazy" tabindex="-1" title="キスは捜査のあとでのプレビュー"></iframe></div>
+<div class="card-title"><span class="dot" style="background:#e70012"></span>キスは捜査のあとで</div>
+</a>
+<a class="card" href="aotomidori.html">
+<div class="thumb"><iframe src="aotomidori.html" loading="lazy" tabindex="-1" title="青と碧のプレビュー"></iframe></div>
+<div class="card-title"><span class="dot" style="background:#2b74a7"></span>青と碧</div>
+</a>
+<a class="card" href="anakoro.html">
+<div class="thumb"><iframe src="anakoro.html" loading="lazy" tabindex="-1" title="あなたを殺す旅のプレビュー"></iframe></div>
+<div class="card-title"><span class="dot" style="background:#851e21"></span>あなたを殺す旅</div>
+</a>
+<a class="card" href="shugaku.html">
+<div class="thumb"><iframe src="shugaku.html" loading="lazy" tabindex="-1" title="修学旅行で仲良くないグループに入りましたのプレビュー"></iframe></div>
+<div class="card-title"><span class="dot" style="background:#004ea2"></span>修学旅行で仲良くないグループに入りました</div>
+</a>
+<a class="card" href="omakiss.html">
+<div class="thumb"><iframe src="omakiss.html" loading="lazy" tabindex="-1" title="お前のほうからキスしてくれよのプレビュー"></iframe></div>
+<div class="card-title"><span class="dot" style="background:#c7371a"></span>お前のほうからキスしてくれよ</div>
+</a>
+<a class="card" href="hanakimi.html">
+<div class="thumb"><iframe src="hanakimi.html" loading="lazy" tabindex="-1" title="花ざかりの君たちへのプレビュー"></iframe></div>
+<div class="card-title"><span class="dot" style="background:#e74291"></span>花ざかりの君たちへ</div>
+</a>
+<a class="card" href="40madeni.html">
+<div class="thumb"><iframe src="40madeni.html" loading="lazy" tabindex="-1" title="40までにしたい10のことのプレビュー"></iframe></div>
+<div class="card-title"><span class="dot" style="background:#004887"></span>40までにしたい10のこと</div>
+</a>
+<a class="card" href="noisy.html">
+<div class="thumb"><iframe src="noisy.html" loading="lazy" tabindex="-1" title="ノイジールームメイトのプレビュー"></iframe></div>
+<div class="card-title"><span class="dot" style="background:#ef5198"></span>ノイジールームメイト</div>
+</a>
+<a class="card" href="reuver.html">
+<div class="thumb"><iframe src="reuver.html" loading="lazy" tabindex="-1" title="王子ルヴェルと三つの心と運命の魔法陣のプレビュー"></iframe></div>
+<div class="card-title"><span class="dot" style="background:#0f344a"></span>王子ルヴェルと三つの心と運命の魔法陣</div>
+</a>
+<a class="card" href="yesno.html">
+<div class="thumb"><iframe src="yesno.html" loading="lazy" tabindex="-1" title="イエスかノーか半分かのプレビュー"></iframe></div>
+<div class="card-title"><span class="dot" style="background:#6ca2c5"></span>イエスかノーか半分か</div>
+</a>
+<a class="card" href="himitsu.html">
+<div class="thumb"><iframe src="himitsu.html" loading="lazy" tabindex="-1" title="秘密の間柄のプレビュー"></iframe></div>
+<div class="card-title"><span class="dot" style="background:#e00080"></span>秘密の間柄</div>
+</a>
+</main>
+<footer>【非公式】ファンまとめ</footer>
 <script src="https://adm.shinobi.jp/s/5d00d3256fd2d3ea2ebe9ba8c7add5da"></script>
-<!-- admax --></div>
-</div>
 <!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/192388407"></script><noscript><a href="//xa.shinobi.jp/bin/gg?192388407" target="_blank"><img src="//xa.shinobi.jp/bin/ll?192388407" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
 </body>
 </html>
