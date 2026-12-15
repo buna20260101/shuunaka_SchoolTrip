@@ -24,10 +24,9 @@ a{color:#2f6f5e}
 .side .prof{padding:0 20px}
 .pitem{margin-bottom:16px;font-size:14px;line-height:1.8}
 .bgm audio{display:block;width:100%;margin-top:6px}
-#bgmStop{display:block;width:100%;margin-top:10px;padding:14px 0;font-size:17px;font-weight:bold;color:#2f6f5e;background:#fff;border:2px solid #40826d;border-radius:8px;cursor:pointer}
 .profbtn{display:none}
 iframe.mainframe{flex:1;border:0;width:100%;height:100%;background:#fff}
-@media(max-width:640px){.wrap{flex-direction:column}.side{width:auto;border-right:none;border-bottom:1px solid #40826d;padding:8px 14px 10px}.side ul{display:grid;grid-template-columns:max-content max-content;column-gap:22px;row-gap:2px;margin:0 0 8px;padding:0}.side li{margin:0;font-size:14px;line-height:1.6;white-space:nowrap}.side li a{display:inline-block;padding:5px 0}.side li.boxlink{grid-column:1/-1}.profbtn{display:block;width:100%;padding:6px 0;font-size:13px;font-weight:bold;color:#2f6f5e;background:#fff;border:2px solid #40826d;border-radius:8px;cursor:pointer}.side .prof{display:none}.side.open .prof{padding:0;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin-top:8px}.pitem{display:inline-block;margin:0;font-size:13px;line-height:1.6}.pitem br{display:none}.pitem b,.pitem a{margin-left:6px}.pitem a{white-space:nowrap}.pitem.bgm{flex-basis:100%;margin-top:5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.pitem.bgm .bgm-note{display:inline;margin-left:0}.bgm audio{margin-top:0;width:180px;height:34px}#bgmStop{display:inline-block;width:auto;margin-top:0;padding:5px 18px;font-size:13px}}
+@media(max-width:640px){.wrap{flex-direction:column}.side{width:auto;border-right:none;border-bottom:1px solid #40826d;padding:6px 12px 8px}.side ul{display:grid;grid-template-columns:2fr 3fr;column-gap:10px;row-gap:0;margin:0 0 6px;padding:0}.side li{margin:0;font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.side li a{display:inline-block;padding:4px 0}.dot{width:8px;height:8px;margin-right:4px}.side li.boxlink{grid-column:1/-1}.profbtn{display:block;width:100%;padding:4px 0;font-size:12px;font-weight:bold;color:#2f6f5e;background:#fff;border:1px solid #40826d;border-radius:8px;cursor:pointer}.side .prof{display:none}.side.open .prof{padding:0;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin-top:8px}.pitem{display:inline-block;margin:0;font-size:13px;line-height:1.6}.pitem br{display:none}.pitem b,.pitem a{margin-left:6px}.pitem a{white-space:nowrap}.pitem.bgm{flex-basis:100%;margin-top:5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.pitem.bgm .bgm-note{display:inline;margin-left:0}.bgm audio{margin-top:0;width:min(260px,100%);height:34px}}
 @media(max-width:360px){.side ul{column-gap:14px}.side li{font-size:13px}}
 </style>
 <noscript><style>@media(max-width:640px){.profbtn{display:none}.side .prof{display:flex;flex-wrap:wrap;gap:2px 16px;padding:0}}</style></noscript>
@@ -42,8 +41,8 @@ iframe.mainframe{flex:1;border:0;width:100%;height:100%;background:#fff}
 <li><span class="dot d-links"></span><a href="streaming-links.html" target="main">配信リンク集</a></li>
 <li><span class="dot d-drama"></span><a href="drama-boards/index.html" target="main">ドラマ一枚シート</a></li>
 <li><span class="dot d-kiri"></span><a href="kiriban.html" target="main">キリ番掲示板</a></li>
-<li class="boxlink"><a href="unofficial-dfkl-box-buying-guide.html" target="main">🟥キスあと💿BOX販売サイトまとめ</a></li>
 <li><span class="dot d-bbs"></span><a href="bbs.html" target="main">掲示板</a></li>
+<li class="boxlink"><a href="unofficial-dfkl-box-buying-guide.html" target="main">🟥キスあと💿BOX販売サイトまとめ</a></li>
 </ul>
 <button type="button" class="profbtn" id="profBtn" aria-expanded="false">管理人・SNS・BGM ▼</button>
 <div class="prof">
@@ -51,7 +50,7 @@ iframe.mainframe{flex:1;border:0;width:100%;height:100%;background:#fff}
 <div class="pitem">管理人<br><b>Buna_布暖</b></div>
 <div class="pitem">Twitter<br><a href="https://x.com/bunabuna___">@bunabuna___</a></div>
 <div class="pitem">Instagram<br><a href="https://www.instagram.com/igbuna20260101/">@igbuna20260101</a></div>
-<div class="pitem bgm">お迎えBGM<br><b>GATE OF THE ENDLESS BLUE</b><br><span class="bgm-note">押すと音がなります</span><audio id="bgm" controls loop preload="metadata" src="gate_of_the_endless_blue.mp3" aria-label="お迎えBGM GATE OF THE ENDLESS BLUE"></audio><button type="button" id="bgmStop">鳴らす</button></div>
+<div class="pitem bgm">お迎えBGM<br><b>GATE OF THE ENDLESS BLUE</b><br><span class="bgm-note">押すと音がなります</span><audio id="bgm" controls loop preload="metadata" src="gate_of_the_endless_blue.mp3" aria-label="お迎えBGM GATE OF THE ENDLESS BLUE"></audio></div>
 </div>
 </div>
 
@@ -64,8 +63,7 @@ var sideEl=document.querySelector('.side');var profBtn=document.getElementById('
 profBtn.addEventListener('click',function(){var open=sideEl.classList.toggle('open');profBtn.setAttribute('aria-expanded',open?'true':'false');profBtn.textContent=open?'管理人・SNS・BGM ▲':'管理人・SNS・BGM ▼';});
 var sideLinks=document.querySelectorAll('.side ul a');
 for(var i=0;i<sideLinks.length;i++){sideLinks[i].addEventListener('click',function(){sideEl.classList.remove('open');profBtn.setAttribute('aria-expanded','false');profBtn.textContent='管理人・SNS・BGM ▼';});}
-var bgmA=document.getElementById('bgm');var bgmBtn=document.getElementById('bgmStop');
-bgmBtn.addEventListener('click',function(){if(bgmA.paused){var p=bgmA.play();if(p!==undefined){p.catch(function(){});}bgmBtn.textContent='止める';}else{bgmA.pause();bgmA.currentTime=0;bgmBtn.textContent='鳴らす';}});
+
 </script>
 </body>
 </html>
